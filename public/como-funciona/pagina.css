@@ -1,0 +1,43 @@
+.process-route { background: #17262b; color: #fff; }
+.process-route > div { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+.process-route a { display: flex; align-items: center; gap: .65rem; padding: 1.15rem .7rem 1.15rem 0; color: #edf5ef; font-weight: 610; text-decoration: none; }
+.process-route a:hover { color: var(--topic-yellow); }
+.process-route a span { color: #ffcf00; font-size: .81rem; font-variant-numeric: tabular-nums; }
+.process-split, .process-transition { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .96fr); align-items: center; gap: clamp(2rem,6vw,5.3rem); }
+.process-copy { max-width: 57ch; }
+.process-copy p { color: #43534e; margin-top: 1rem; }
+.topic-ink .process-copy p { color: #cfdbd7; }
+.process-copy strong { color: #233d32; font-weight: 650; }
+.process-brief { padding: clamp(1.4rem,3.4vw,2.6rem); border-radius: .6rem; border: 1px solid #cbd3c8; background: #fff; box-shadow: .4rem .45rem 0 #e3e5d8; }
+.process-brief .process-caption { color: #1f6547; font-size: .79rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
+.process-brief h3 { margin: .7rem 0 1.2rem; font-size: clamp(1.45rem,2.3vw,2.1rem); }
+.process-brief dl > div { border-top: 1px solid #dce0d7; padding-block: .65rem; }
+.process-brief dt, .delivery-list dt { font-weight: 700; color: #243a30; }
+.process-brief dd, .delivery-list dd { color: #4b5a52; line-height: 1.48; }
+.feedback-example { background: #21373a; padding: clamp(1.3rem,3vw,2.45rem); border: 1px solid #46605b; border-radius: .9rem; }
+.feedback-example h3 { margin: 0 0 1.2rem; color: #f3f6ed; }
+.feedback-example dl { margin: 0; }
+.feedback-example dl > div + div { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #49605c; }
+.feedback-example dt { margin-bottom: .3rem; color: #ffda39; font-weight: 650; }
+.feedback-example dd { margin: 0; color: #e1ebe3; line-height: 1.55; }
+.process-transition figure { overflow: hidden; border-radius: .8rem; background: #dde3d9; }
+.process-transition figure img { display: block; aspect-ratio: 4/3; width: 100%; height: auto; object-fit: cover; }
+.delivery-key { margin-top: 1.3rem; display: block; width: min(100%,19rem); height: auto; border-radius: .6rem; }
+.delivery-list > div { border-top: 1px solid #b9c6b9; padding: .9rem 0 1rem; }
+.delivery-list dt { margin-bottom: .27rem; font-size: 1.14rem; }
+.process-next { background: #17322f; color: white; }
+.process-next .process-copy p, .process-invite p { color: #d1dfd7; }
+.process-invite { border-left: 3px solid var(--topic-yellow); padding-left: clamp(1.15rem,3vw,2.5rem); }
+.process-invite h3 { font-size: clamp(1.45rem,2.6vw,2.05rem); }
+.process-invite p { margin: .8rem 0 1.3rem; }
+@media (max-width: 760px) {
+  .process-route a { font-size: .85rem; gap: .35rem; align-items: baseline; }
+  .process-split, .process-transition { grid-template-columns: minmax(0,1fr); gap: 1.65rem; }
+  .process-copy { max-width: 65ch; }
+  .process-transition figure { max-width: 35rem; }
+  .delivery-key { width: min(100%,17rem); }
+}
+@media (max-width: 480px) {
+  .process-route a { flex-direction: column; gap: .15rem; padding-block: .8rem; }
+  .process-route a span { font-size: .73rem; }
+}

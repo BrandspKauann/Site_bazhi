@@ -1,0 +1,128 @@
+body:has(dialog.bazhi-diagnostico[open]) {
+  overflow: hidden;
+}
+
+dialog.bazhi-diagnostico {
+  inset: 0;
+  box-sizing: border-box;
+  width: min(530px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #46505a;
+  border-radius: 22px;
+  color: #f8fafb;
+  background: #101a22;
+  box-shadow: 0 30px 100px rgb(0 0 0 / 45%);
+  font-family: inherit;
+  text-align: left;
+}
+
+.bazhi-diagnostico::backdrop {
+  background: rgb(5 10 15 / 76%);
+  backdrop-filter: blur(5px);
+}
+
+.bazhi-diagnostico [hidden] { display: none !important; }
+.bazhi-diagnostico * { box-sizing: border-box; }
+.bazhi-diagnostico .bz-diag-card { position: relative; padding: 36px; }
+.bazhi-diagnostico .bz-diag-entry,
+.bazhi-diagnostico .bz-diag-success { margin: 0; padding: 0; background: transparent; }
+.bazhi-diagnostico button { cursor: pointer; font: inherit; }
+.bazhi-diagnostico .bz-diag-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #46525b;
+  border-radius: 50%;
+  color: #ecf1f4;
+  background: transparent;
+}
+.bazhi-diagnostico .bz-diag-close:hover { background: #283844; }
+.bazhi-diagnostico .bz-diag-close svg { width: 18px; height: 18px; }
+.bazhi-diagnostico .bz-diag-stripe { display: flex; width: 52px; height: 4px; margin: 4px 0 19px; overflow: hidden; border-radius: 8px; }
+.bazhi-diagnostico .bz-diag-stripe i { flex: 1; background: #00a14c; }
+.bazhi-diagnostico .bz-diag-stripe i:nth-child(2) { background: #ffcf00; }
+.bazhi-diagnostico .bz-diag-stripe i:nth-child(3) { background: #e73543; }
+.bazhi-diagnostico h2 {
+  max-width: 95%;
+  margin: 0 0 10px;
+  color: #fff;
+  font: inherit;
+  font-size: clamp(1.7rem, 4vw, 2.1rem);
+  font-weight: 740;
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}
+.bazhi-diagnostico p {
+  margin: 0;
+  color: #bac6ce;
+  font-size: .98rem;
+  line-height: 1.48;
+}
+.bazhi-diagnostico .bz-diag-form { display: grid; gap: 16px; margin: 24px 0 0; }
+.bazhi-diagnostico .bz-diag-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.bazhi-diagnostico .bz-diag-form label { display: grid; min-width: 0; gap: 7px; color: #edf1f4; font-size: .89rem; font-weight: 600; }
+.bazhi-diagnostico .bz-diag-form input,
+.bazhi-diagnostico .bz-diag-form select {
+  width: 100%;
+  min-height: 45px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #52616b;
+  border-radius: 8px;
+  background: #18242d;
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.bazhi-diagnostico .bz-diag-form input::placeholder { color: #a5b3bd; }
+.bazhi-diagnostico :is(input, select, button):focus-visible { outline: 2px solid #ffcd00; outline-offset: 3px; }
+.bazhi-diagnostico .bz-diag-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 47px;
+  margin: 4px 0 0;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 999px;
+  color: #141a1d;
+  background: #ffcf00;
+  font-size: .97rem;
+  font-weight: 720;
+}
+.bazhi-diagnostico .bz-diag-action:hover { background: #ffda34; }
+.bazhi-diagnostico .bz-diag-action:disabled { cursor: progress; opacity: .72; }
+.bazhi-diagnostico .bz-diag-action svg { width: 18px; height: 18px; }
+.bazhi-diagnostico .bz-diag-error { color: #ffb6ba; font-size: .9rem; }
+.bazhi-diagnostico .bz-diag-done-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin: 0 0 20px;
+  border-radius: 50%;
+  color: #7fe4a6;
+  background: #17382c;
+}
+.bazhi-diagnostico .bz-diag-done-icon svg { width: 25px; height: 25px; }
+.bazhi-diagnostico .bz-diag-done { margin-top: 24px; }
+@media (max-width: 480px) {
+  .bazhi-diagnostico .bz-diag-card { padding: 28px 20px 22px; }
+  .bazhi-diagnostico .bz-diag-pair { grid-template-columns: 1fr; }
+  .bazhi-diagnostico .bz-diag-form { gap: 13px; }
+  .bazhi-diagnostico h2 { max-width: calc(100% - 25px); }
+}
