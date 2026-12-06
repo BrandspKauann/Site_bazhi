@@ -1,0 +1,8 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "functions": {
+    "api/*.js": { "maxDuration": 60 }
+  },
+  "crons": [{ "path": "/api/retry", "schedule": "0 12 * * *" }]
+}

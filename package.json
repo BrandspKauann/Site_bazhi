@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "dependencies": {
+    "nodemailer": "^8.0.0",
+    "pg": "^8.16.0"
+  },
   "scripts": {
     "start": "node server.mjs"
   }
