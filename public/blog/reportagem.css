@@ -386,3 +386,19 @@ button.bz-action { border: 0; cursor: pointer; }
 }
 .r-copy .bz-call p { margin: 8px 0 0; }
 .r-copy .bz-action { justify-self: start; max-width: 100%; }
+
+.r-copy:has(.trends-table) { min-width: 0; }
+.trends-table-wrap { max-width: 100%; margin-block: 1.4rem; overflow-x: auto; }
+.trends-table { border-collapse: collapse; width: 100%; font-size: .85rem; line-height: 1.4; text-align: left; }
+.trends-table caption { padding: 12px; color: white; background: #103c2b; font-weight: 700; text-align: left; }
+.trends-table thead { background: #e6eee9; }
+.trends-table :is(th,td) { padding: 10px 8px; border-bottom: 1px solid #d8e2dc; vertical-align: top; }
+.trends-table tbody tr:nth-child(even) { background: #f5f8f5; }
+@media (max-width:600px) {
+  .trends-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .trends-table tbody, .trends-table tbody tr { display: block; }
+  .trends-table tbody tr { border-bottom: 1px solid #bacbc1; padding: 10px 12px; }
+  .trends-table tbody :is(th,td) { display: block; border: 0; padding: 2px 0; }
+  .trends-table tbody th { font-size: 1rem; padding-bottom: 5px; }
+  .trends-table td::before { content: attr(data-label) ' · '; color: #375d47; }
+}
