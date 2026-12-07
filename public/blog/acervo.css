@@ -25,6 +25,11 @@
   font: 450 .95rem/1.5 var(--body-font);
   color: #40504a;
 }
+.archive-head p a {
+  color: #12633e;
+  text-underline-offset: .16em;
+}
+.archive-head p a:is(:hover, :focus-visible) { color: #0c432b; }
 .archive-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

@@ -28,6 +28,8 @@ button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid #2583de; outline-offset: 5px; }
+.leitura-no-texto { color: inherit; text-decoration: underline; text-underline-offset: .16em; }
+.leitura-no-texto:hover { text-decoration-thickness: 2px; }
 .skip-link {
   position: fixed; z-index: 10; top: 12px; left: 12px; padding: 12px 18px;
   background: #fff; color: #121820; transform: translateY(-180%); border-radius: 4px;
