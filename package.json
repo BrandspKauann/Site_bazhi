@@ -5,7 +5,8 @@
   "type": "module",
   "dependencies": {
     "nodemailer": "^8.0.0",
-    "pg": "^8.16.0"
+    "pg": "^8.16.0",
+    "sharp": "^0.34.5"
   },
   "scripts": {
     "build": "node scripts/build-blog.mjs",

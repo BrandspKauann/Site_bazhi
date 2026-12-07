@@ -1,6 +1,7 @@
 import { readdir, readFile, writeFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import sharp from 'sharp';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const publicDir = path.join(root, 'public');
@@ -11,14 +12,25 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 
 function card(post,index){
   const href=post.url.replace('https://www.bazhi.com.br','');
-  const cover=post.image.replace('https://www.bazhi.com.br','');
+  const cover = post.thumbnail;
   const minutes=/^PT(\d+)M$/.exec(post.timeRequired)?.[1];
   return `<a class="story-card" href="${esc(href)}">
-        <span class="story-photo"><img src="${esc(cover)}" width="2048" height="768" alt="" ${index?'loading="lazy"':'fetchpriority="high"'}></span>
+        <span class="story-photo"><img src="${esc(cover)}" width="640" height="360" alt="" ${index?'loading="lazy"':'fetchpriority="high"'}></span>
         <div class="story-summary"><small>${esc(post.articleSection)}${minutes?' · '+minutes+' min de leitura':''}</small>
           <h2>${esc(post.headline)}</h2><p>${esc(post.description)}</p>
           <span class="story-read">Ler reportagem <span aria-hidden="true">→</span></span>
         </div></a>`;
+}
+
+// Keep the full-resolution originals outside the public directory.
+const originalsDir = path.join(root, 'blog-modelo/capas');
+const coversDir = path.join(publicDir, 'assets/blog');
+for (const source of await readdir(originalsDir)) {
+  if (!source.endsWith('.png')) continue;
+  await sharp(path.join(originalsDir, source))
+    .resize({ width: 2048, withoutEnlargement: true })
+    .webp({ quality: 85 })
+    .toFile(path.join(coversDir, path.parse(source).name + '.webp'));
 }
 
 const posts = [];
@@ -35,6 +47,12 @@ for (const entry of await readdir(blogDir, { withFileTypes: true })) {
   const image = new URL(post.image);
   if (image.origin !== origin) throw new Error('A capa deve pertencer ao site em ' + file);
   await access(path.join(publicDir, image.pathname));
+  // Use a lighter image on archive cards, preserving the editorial framing.
+  post.thumbnail = '/assets/blog/' + entry.name + '-mini.webp';
+  await sharp(path.join(publicDir, image.pathname))
+    .resize({ width: 640, withoutEnlargement: true })
+    .webp({ quality: 82 })
+    .toFile(path.join(publicDir, post.thumbnail));
   posts.push(post);
 }
 posts.sort((a, b) => b.datePublished.localeCompare(a.datePublished) || a.headline.localeCompare(b.headline, 'pt-BR'));
