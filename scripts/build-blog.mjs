@@ -33,11 +33,28 @@ for (const source of await readdir(originalsDir)) {
     .toFile(path.join(coversDir, path.parse(source).name + '.webp'));
 }
 
+const diagnosticButton = '<button class="bz-action" type="button" data-diagnostico>Receber diagnóstico grátis <span aria-hidden="true">→</span></button>';
+
+function withDiagnostic(html, button) {
+  const block = /<section class="bz-call">[\s\S]*?<\/section>/;
+  const action = /<(a|button)\b[^>]*\bclass="bz-action"[^>]*>[\s\S]*?<\/\1>/;
+  const fallback = `<section class="bz-call"><div class="bz-inner"><div>
+    <h2>Quanto sua empresa pode economizar com software próprio?</h2>
+    <p>Conte o que sua equipe usa hoje para receber um diagnóstico gratuito da Bazhi.</p>
+  </div>${button}</div></section>`;
+  if (block.test(html)) {
+    return html.replace(block, section => action.test(section) ? section.replace(action, button) : fallback);
+  }
+  return html.replace('</main>', fallback + '\n</main>');
+}
+
 const posts = [];
 for (const entry of await readdir(blogDir, { withFileTypes: true })) {
   if (!entry.isDirectory()) continue;
   const file = path.join(blogDir, entry.name, 'index.html');
-  const html = await readFile(file, 'utf8');
+  const source = await readFile(file, 'utf8');
+  const html = withDiagnostic(source, diagnosticButton);
+  if (html !== source) await writeFile(file, html);
   const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
   const post = JSON.parse(json ?? 'null');
   if (!post || post['@type'] !== 'BlogPosting' || !post.headline || !post.description ||

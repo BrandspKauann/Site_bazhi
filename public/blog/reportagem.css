@@ -360,3 +360,11 @@
 .bz-action:hover {
   background:#ffe05a}
 
+
+button.bz-action { border: 0; cursor: pointer; }
+
+.bz-related-link { position: relative; border-top: 1px solid #aab6ae; padding: 14px 24px 0 0; text-decoration: none; color: #17242b; }
+.bz-related-link small { display: block; color: #316e50; text-transform: uppercase; font-size: 11px; letter-spacing: .1em; font-weight: 800; margin-bottom: 10px; }
+.bz-related-link b { display: block; font: 700 clamp(17px,1.55vw,22px)/1.22 var(--display-font); letter-spacing: -.035em; }
+.bz-related-link span { position: absolute; right: 1px; top: 12px; color: #246445; }
+.bz-related-link:hover b, .bz-related-link:focus-visible b { text-decoration: underline; }
