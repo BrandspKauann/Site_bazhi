@@ -368,3 +368,21 @@ button.bz-action { border: 0; cursor: pointer; }
 .bz-related-link b { display: block; font: 700 clamp(17px,1.55vw,22px)/1.22 var(--display-font); letter-spacing: -.035em; }
 .bz-related-link span { position: absolute; right: 1px; top: 12px; color: #246445; }
 .bz-related-link:hover b, .bz-related-link:focus-visible b { text-decoration: underline; }
+
+.r-copy .bz-call {
+  margin-top: 16px;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 6px;
+}
+.r-copy .bz-call .bz-inner {
+  width: 100%;
+  display: grid;
+  justify-content: stretch;
+  gap: 16px;
+}
+.r-copy .bz-call h2 {
+  margin: 0;
+  font-size: clamp(23px, 2.6vw, 30px);
+}
+.r-copy .bz-call p { margin: 8px 0 0; }
+.r-copy .bz-action { justify-self: start; max-width: 100%; }

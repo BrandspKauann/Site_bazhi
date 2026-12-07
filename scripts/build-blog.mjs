@@ -36,16 +36,18 @@ for (const source of await readdir(originalsDir)) {
 const diagnosticButton = '<button class="bz-action" type="button" data-diagnostico>Receber diagnóstico grátis <span aria-hidden="true">→</span></button>';
 
 function withDiagnostic(html, button) {
-  const block = /<section class="bz-call">[\s\S]*?<\/section>/;
+  const block = /<section class="bz-call">[\s\S]*?<\/section>\s*/g;
   const action = /<(a|button)\b[^>]*\bclass="bz-action"[^>]*>[\s\S]*?<\/\1>/;
   const fallback = `<section class="bz-call"><div class="bz-inner"><div>
     <h2>Quanto sua empresa pode economizar com software próprio?</h2>
     <p>Conte o que sua equipe usa hoje para receber um diagnóstico gratuito da Bazhi.</p>
   </div>${button}</div></section>`;
-  if (block.test(html)) {
-    return html.replace(block, section => action.test(section) ? section.replace(action, button) : fallback);
-  }
-  return html.replace('</main>', fallback + '\n</main>');
+  const existing = html.match(block)?.[0].trim();
+  const cta = existing && action.test(existing) ? existing.replace(action, button) : fallback;
+  const withoutCta = html.replace(block, '');
+  const article = /(<article\b[^>]*class="r-copy"[^>]*>[\s\S]*?)<\/article>/;
+  if (!article.test(withoutCta)) throw new Error('A reportagem precisa de uma coluna de leitura r-copy.');
+  return withoutCta.replace(article, (_, body) => body.trimEnd() + '\n' + cta + '\n</article>');
 }
 
 const posts = [];

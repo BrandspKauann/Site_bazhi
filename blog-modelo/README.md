@@ -5,4 +5,4 @@ Cada pauta tem uma fotografia editorial panorâmica de 2048 × 768 px, sem texto
 
 Preserve título com trecho amarelo em HTML, autoria, tempo de leitura, faixa tricolor, quatro seções com sumário vinculado, dois destaques, grifos verdes, quadro final, três leituras complementares e diagnóstico. Identifique qualquer simulação. Revise os links e a leitura em 1440 e 390 px.
 
-Encerre cada reportagem com uma chamada ligada ao assunto e o botão “Receber diagnóstico grátis”. O build aplica o botão do formulário do site ou insere a seção padrão quando ela estiver ausente.
+Logo abaixo do quadro prático, ainda na coluna de leitura e antes de “Continue a leitura”, encerre cada reportagem com uma chamada ligada ao assunto e o botão “Receber diagnóstico grátis”. O build aplica o botão do formulário do site ou insere a seção padrão quando ela estiver ausente.
