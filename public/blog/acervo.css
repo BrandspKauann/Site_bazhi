@@ -1,0 +1,20 @@
+.archive{--green:#12633e;max-width:1200px;margin:auto;padding:clamp(42px,6vw,90px) 24px clamp(64px,9vw,135px)}
+.archive-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;border-bottom:2px solid #17232a;padding-bottom:1.75rem;margin-bottom:2rem}
+.archive-head h1{margin:0;font:750 clamp(3rem,7vw,6.2rem)/.98 var(--display-font);letter-spacing:-.078em}
+.archive-head h1 span{color:var(--green)}
+.archive-head p{max-width:26rem;margin:0;font:450 1.08rem/1.5 var(--body-font);color:#40504a}
+.archive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
+.story-card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#f3f5f0}
+.story-photo{display:block;overflow:hidden;min-width:0}
+.story-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:77% center;transition:transform .4s}
+.story-card:hover img{transform:scale(1.025)}
+.story-card:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.4fr 1fr}
+.story-card:first-child .story-photo{min-height:clamp(330px,30vw,490px)}
+.story-card:not(:first-child) .story-photo{aspect-ratio:16/9}
+.story-summary{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(26px,3vw,48px)}
+.story-summary small{color:var(--green);text-transform:uppercase;letter-spacing:.12em;font-weight:750}
+.story-summary h2{font:730 clamp(1.85rem,3.15vw,3rem)/1.04 var(--display-font);letter-spacing:-.06em;margin:1rem 0 .5rem}
+.story-summary p{font-size:1.08rem;line-height:1.5;color:#38483e;margin:.4rem 0 1.6rem}
+.story-read{display:inline-flex;gap:.6rem;align-items:center;border-bottom:1px solid #337959;padding-bottom:.25rem;font-weight:700;color:var(--green)}
+@media(max-width:760px){.archive{padding-inline:20px}.archive-head{display:block}.archive-head p{margin-top:1rem}.archive-grid,.story-card:first-child{grid-template-columns:1fr}.story-card:first-child .story-photo{aspect-ratio:16/10;min-height:0}}
+@media(prefers-reduced-motion:reduce){.story-photo img{transition:none}}

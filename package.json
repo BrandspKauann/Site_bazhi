@@ -8,6 +8,8 @@
     "pg": "^8.16.0"
   },
   "scripts": {
+    "build": "node scripts/build-blog.mjs",
+    "prestart": "node scripts/build-blog.mjs",
     "start": "node server.mjs"
   }
 }
