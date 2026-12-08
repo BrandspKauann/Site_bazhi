@@ -12,3 +12,7 @@ Logo abaixo do quadro prático, ainda na coluna de leitura e antes de “Continu
 Cada reportagem deve responder a uma dúvida real do responsável pela compra: custo, substituição de assinaturas, etapas do projeto, integração ou autonomia após a entrega. Use “desenvolvimento de software” para descrever o processo, “software sob medida” para a solução e as expressões “empresa de software” ou “empresa de desenvolvimento de software” quando o leitor estiver avaliando um fornecedor. Escolha o vocabulário que ajude naquele ponto da leitura; pauta editorial não exige repetir as quatro expressões.
 
 Quando houver um próximo passo pertinente, inclua no parágrafo um link HTML com texto que explique o destino: /solucoes/ para exemplos de funções, /economia/ para critérios de custo e /como-funciona/ para diagnóstico, construção e entrega. Consulte o acervo antes de criar uma pauta para que ela complemente os artigos publicados. Preserve o assunto específico do H1, a leitura em celular e o diagnóstico logo abaixo do texto.
+
+## Títulos comerciais
+
+Use até 55 caracteres contando espaços e pontuação. Parta de uma dor de quem compra e indique uma decisão ou benefício que a reportagem realmente explica. Exemplo: “Cansado de pagar CRM por usuário? Tenha o seu.” Use o mesmo título no H1, no `og:title` e no `headline` de BlogPosting. O build usa o `headline` no título da página e nos cards, sem acrescentar o nome da marca. Ao renomear um artigo, atualize também as chamadas de leituras relacionadas.

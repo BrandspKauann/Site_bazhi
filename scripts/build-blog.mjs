@@ -56,13 +56,18 @@ for (const entry of await readdir(blogDir, { withFileTypes: true })) {
   const file = path.join(blogDir, entry.name, 'index.html');
   const source = await readFile(file, 'utf8');
   const html = withDiagnostic(source, diagnosticButton);
-  if (html !== source) await writeFile(file, html);
   const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
   const post = JSON.parse(json ?? 'null');
   if (!post || post['@type'] !== 'BlogPosting' || !post.headline || !post.description ||
       !post.image || !post.datePublished || post.url !== origin + '/blog/' + entry.name + '/') {
     throw new Error('Metadados de reportagem incompletos em ' + file);
   }
+  if (typeof post.headline !== 'string' || !post.headline.trim() || [...post.headline].length > 55) {
+    throw new Error('O título do artigo deve ter de 1 a 55 caracteres em ' + file);
+  }
+  if (!/<title>[^<]*<\/title>/i.test(html)) throw new Error('Falta o elemento title em ' + file);
+  const page = html.replace(/<title>[^<]*<\/title>/i, () => '<title>' + esc(post.headline) + '</title>');
+  if (page !== source) await writeFile(file, page);
   const image = new URL(post.image);
   if (image.origin !== origin) throw new Error('A capa deve pertencer ao site em ' + file);
   await access(path.join(publicDir, image.pathname));
