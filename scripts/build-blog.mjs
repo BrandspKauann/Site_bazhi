@@ -84,3 +84,22 @@ const base = sitemap.replace(/\s*<url>\s*<loc>https:\/\/www\.bazhi\.com\.br\/blo
 const entries = [origin + '/blog/', ...posts.map(post => post.url)]
   .map(url => '  <url><loc>' + esc(url) + '</loc></url>').join('\n');
 await writeFile(sitemapFile, base.replace('</urlset>', entries + '\n</urlset>'));
+
+const insightTag = (await readFile(new URL('./linkedin-insight.html', import.meta.url), 'utf8')).trimEnd();
+const existingInsightTag = /<!-- LinkedIn Insight Tag -->[\s\S]*?<!-- End LinkedIn Insight Tag -->\s*/g;
+
+async function installInsightTag(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const file = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      await installInsightTag(file);
+    } else if (entry.isFile() && entry.name.endsWith('.html')) {
+      const source = await readFile(file, 'utf8');
+      if (!/<\/body>/i.test(source)) throw new Error('Página sem fechamento de body: ' + file);
+      const html = source.replace(existingInsightTag, '').replace(/<\/body>/i, () => insightTag + '\n</body>');
+      if (html !== source) await writeFile(file, html);
+    }
+  }
+}
+
+await installInsightTag(publicDir);

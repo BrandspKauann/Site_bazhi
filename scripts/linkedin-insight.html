@@ -1,0 +1,20 @@
+<!-- LinkedIn Insight Tag -->
+<script>
+  (function (w, d) {
+    w._linkedin_partner_id = "11478993";
+    var partners = w._linkedin_data_partner_ids = w._linkedin_data_partner_ids || [];
+    if (partners.indexOf(w._linkedin_partner_id) === -1) {
+      partners.push(w._linkedin_partner_id);
+    }
+    if (w.lintrk) return;
+    w.lintrk = function (action, data) { w.lintrk.q.push([action, data]); };
+    w.lintrk.q = [];
+
+    var script = d.createElement("script");
+    script.async = true;
+    script.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
+    d.head.appendChild(script);
+  })(window, document);
+</script>
+<noscript><img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=11478993&amp;fmt=gif"></noscript>
+<!-- End LinkedIn Insight Tag -->
