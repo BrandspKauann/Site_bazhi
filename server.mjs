@@ -70,6 +70,7 @@ async function serve(req, res) {
   if (/[\\:\0]/u.test(pathname) || pathname.split('/').some(part => part.startsWith('.'))) {
     return respond(res, 404, { erro: 'Página não encontrada.' });
   }
+  if (pathname === '/formulario' || pathname === '/formulario/') pathname = '/';
   const file = path.resolve(publicRoot, '.' + (pathname.endsWith('/') ? pathname + 'index.html' : pathname));
   if (!file.startsWith(publicRoot + path.sep)) return respond(res, 404, { erro: 'Página não encontrada.' });
   let metadata;

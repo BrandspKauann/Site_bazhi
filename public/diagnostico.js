@@ -69,6 +69,11 @@
       }
     });
     element.addEventListener('close', () => {
+      if (element.open) return;
+      if (onFormRoute()) {
+        if (history.state?.bazhiFormEntry) history.back();
+        else history.replaceState(null, '', '/' + location.search);
+      }
       if (trigger?.isConnected) trigger.focus({ preventScroll: true });
     });
     const form = element.querySelector('form');
@@ -137,13 +142,18 @@
     }
   }
 
-  document.addEventListener('click', event => {
-    const source = event.target.closest?.('[data-diagnostico]');
-    if (!source) return;
-    event.preventDefault();
+  const onFormRoute = () => /^\/formulario\/?$/.test(location.pathname);
+  const directEntry = onFormRoute();
+
+  function syncDialog() {
+    if (!onFormRoute()) {
+      if (dialog?.open) dialog.close();
+      // A refreshed form uses the home as its backdrop.
+      if (directEntry && location.pathname !== '/') location.reload();
+      return;
+    }
     dialog ??= createDialog();
     if (dialog.open) return;
-    trigger = source;
     if (completed) {
       completed = false;
       requestId = undefined;
@@ -153,5 +163,18 @@
     }
     dialog.showModal();
     dialog.querySelector('[name="nome"]').focus({ preventScroll: true });
+  }
+
+  document.addEventListener('click', event => {
+    const source = event.target.closest?.('[data-diagnostico]');
+    if (!source) return;
+    event.preventDefault();
+    trigger = source;
+    if (!onFormRoute()) {
+      history.pushState({ bazhiFormEntry: true }, '', '/formulario' + location.search);
+    }
+    syncDialog();
   });
+  window.addEventListener('popstate', syncDialog);
+  if (directEntry) syncDialog();
 })();

@@ -2,6 +2,7 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "public",
+  "rewrites": [{ "source": "/formulario", "destination": "/index.html" }],
   "functions": {
     "api/*.js": { "maxDuration": 60 }
   },
