@@ -144,6 +144,29 @@
 
   const onFormRoute = () => /^\/formulario\/?$/.test(location.pathname);
   const directEntry = onFormRoute();
+  let automaticHandled = directEntry;
+  let automaticTimer;
+  const watchedVideos = new WeakSet();
+
+  function cancelAutomaticPrompt() {
+    automaticHandled = true;
+    clearTimeout(automaticTimer);
+  }
+
+  function openDiagnostic(source) {
+    trigger = source;
+    if (!onFormRoute()) {
+      history.pushState({ bazhiFormEntry: true }, '', '/formulario' + location.search);
+    }
+    syncDialog();
+  }
+
+  function openAutomaticPrompt() {
+    if (automaticHandled) return;
+    cancelAutomaticPrompt();
+    if (pending || completed || dialog?.open || onFormRoute()) return;
+    openDiagnostic(document.activeElement);
+  }
 
   function syncDialog() {
     if (!onFormRoute()) {
@@ -161,6 +184,7 @@
       dialog.querySelector('.bz-diag-entry').hidden = false;
       dialog.setAttribute('aria-labelledby', 'bz-diag-title');
     }
+    cancelAutomaticPrompt();
     dialog.showModal();
     dialog.querySelector('[name="nome"]').focus({ preventScroll: true });
   }
@@ -169,12 +193,21 @@
     const source = event.target.closest?.('[data-diagnostico]');
     if (!source) return;
     event.preventDefault();
-    trigger = source;
-    if (!onFormRoute()) {
-      history.pushState({ bazhiFormEntry: true }, '', '/formulario' + location.search);
-    }
-    syncDialog();
+    openDiagnostic(source);
   });
+
+  // Starting the presentation replaces the timer with its end-of-video prompt.
+  document.addEventListener('play', event => {
+    const video = event.target;
+    if (automaticHandled || !video.matches?.('.bz-video-player video')) return;
+    clearTimeout(automaticTimer);
+    watchedVideos.add(video);
+  }, true);
+  document.addEventListener('ended', event => {
+    if (watchedVideos.has(event.target)) openAutomaticPrompt();
+  }, true);
+
   window.addEventListener('popstate', syncDialog);
   if (directEntry) syncDialog();
+  else automaticTimer = setTimeout(openAutomaticPrompt, 6000);
 })();
