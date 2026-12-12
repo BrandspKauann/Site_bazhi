@@ -4,6 +4,7 @@
   let pending = false;
   let completed = false;
   let requestId;
+  let measuredRequestId;
 
   function createDialog() {
     const element = document.createElement('dialog');
@@ -126,6 +127,14 @@
         return;
       }
       completed = true;
+      if (typeof window.oaiq === 'function' && measuredRequestId !== requestId) {
+        try {
+          window.oaiq("measure", "registration_completed", { type: "customer_action" });
+          measuredRequestId = requestId;
+        } catch {
+          // A tracking failure must not interrupt a successful submission.
+        }
+      }
       form.reset();
       dialog.querySelector('.bz-diag-entry').hidden = true;
       dialog.querySelector('.bz-diag-success').hidden = false;
