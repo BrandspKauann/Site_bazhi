@@ -93,18 +93,26 @@ await writeFile(sitemapFile, base.replace('</urlset>', entries + '\n</urlset>'))
 const insightTag = (await readFile(new URL('./linkedin-insight.html', import.meta.url), 'utf8')).trimEnd();
 const existingInsightTag = /<!-- LinkedIn Insight Tag -->[\s\S]*?<!-- End LinkedIn Insight Tag -->\s*/g;
 
-async function installInsightTag(directory) {
+const openaiPixel = (await readFile(new URL('./openai-pixel.html', import.meta.url), 'utf8')).trimEnd();
+const existingOpenaiPixel = /<!-- OpenAI Pixel -->[\s\S]*?<!-- End OpenAI Pixel -->\s*/g;
+
+async function installTrackingTags(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const file = path.join(directory, entry.name);
     if (entry.isDirectory()) {
-      await installInsightTag(file);
+      await installTrackingTags(file);
     } else if (entry.isFile() && entry.name.endsWith('.html')) {
       const source = await readFile(file, 'utf8');
+      if (!/<head\b[^>]*>/i.test(source)) throw new Error('Página sem head: ' + file);
       if (!/<\/body>/i.test(source)) throw new Error('Página sem fechamento de body: ' + file);
-      const html = source.replace(existingInsightTag, '').replace(/<\/body>/i, () => insightTag + '\n</body>');
+      const html = source
+        .replace(existingInsightTag, '')
+        .replace(existingOpenaiPixel, '')
+        .replace(/<head\b[^>]*>\s*/i, head => head.trimEnd() + '\n' + openaiPixel + '\n')
+        .replace(/<\/body>/i, () => insightTag + '\n</body>');
       if (html !== source) await writeFile(file, html);
     }
   }
 }
 
-await installInsightTag(publicDir);
+await installTrackingTags(publicDir);
