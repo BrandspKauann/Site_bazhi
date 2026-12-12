@@ -17,6 +17,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
   <link rel="stylesheet" href="/site.css">
   <link rel="stylesheet" href="/secoes.css">
+  <link rel="stylesheet" href="/video-home.css">
   <link rel="stylesheet" href="/diagnostico.css">
   <script src="/site.js" defer></script>
   <script src="/movimento.js" defer></script>
@@ -75,6 +76,23 @@
         <path fill="url(#ribbon-green)" d="M0 0C205 30 467 52 845 60H0Z"/>
         <path fill="url(#ribbon-red)" d="M750 60C1070 56 1320 28 1600 2V60Z"/>
       </svg>
+    </section>
+
+    <section id="video" class="bz-video" aria-labelledby="bz-video-title">
+      <div class="bz-video-wrap">
+        <div class="bz-video-intro">
+          <p class="bz-video-kicker">Conheça a solução da Bazhi</p>
+          <h2 id="bz-video-title">Assista ao vídeo e <em>entenda melhor.</em></h2>
+          <p>Veja como o que você paga em assinaturas pode virar um sistema próprio, feito para sua empresa.</p>
+        </div>
+        <div class="bz-video-player">
+          <video controls playsinline preload="none" poster="/assets/bazhi-video-capa.jpg" width="1280" height="720" aria-label="Apresentação da solução Bazhi">
+            <source src="/assets/bazhi-apresentacao.mp4" type="video/mp4">
+            <track kind="captions" src="/assets/bazhi-apresentacao.vtt" srclang="pt-BR" label="Português" default>
+            Seu navegador não reproduz este vídeo. <a href="/assets/bazhi-apresentacao.mp4">Assista ao vídeo da Bazhi.</a>
+          </video>
+        </div>
+      </div>
     </section>
 <div class="bz-lower">
   <section class="bz-savings" id="economia-anual" aria-labelledby="bz-savings-title">
