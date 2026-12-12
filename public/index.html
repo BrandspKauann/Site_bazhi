@@ -17,9 +17,10 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
   <link rel="stylesheet" href="/site.css">
   <link rel="stylesheet" href="/secoes.css">
-  <link rel="stylesheet" href="/video-home.css">
+  <link rel="stylesheet" href="/video-home.css?v=2">
   <link rel="stylesheet" href="/diagnostico.css">
   <script src="/site.js" defer></script>
+  <script src="/video-home.js" defer></script>
   <script src="/movimento.js" defer></script>
   <script src="/diagnostico.js" defer></script>
 </head>
@@ -86,11 +87,14 @@
           <p>Veja como o que você paga em assinaturas pode virar um sistema próprio, feito para sua empresa.</p>
         </div>
         <div class="bz-video-player">
-          <video controls playsinline preload="none" poster="/assets/bazhi-video-capa.jpg" width="1280" height="720" aria-label="Apresentação da solução Bazhi">
+          <video controls playsinline tabindex="0" preload="none" poster="/assets/bazhi-video-capa.jpg" width="1280" height="720" aria-label="Apresentação da solução Bazhi">
             <source src="/assets/bazhi-apresentacao.mp4" type="video/mp4">
             <track kind="captions" src="/assets/bazhi-apresentacao.vtt" srclang="pt-BR" label="Português" default>
             Seu navegador não reproduz este vídeo. <a href="/assets/bazhi-apresentacao.mp4">Assista ao vídeo da Bazhi.</a>
           </video>
+          <button class="bz-video-play" type="button" aria-label="Reproduzir vídeo de apresentação da Bazhi" hidden>
+            <svg viewBox="0 0 32 36" fill="currentColor" aria-hidden="true"><path d="M2 1.5a2 2 0 0 1 3-1.2l25 16a2 2 0 0 1 0 3.4l-25 16a2 2 0 0 1-3-1.2Z"/></svg>
+          </button>
         </div>
       </div>
     </section>
