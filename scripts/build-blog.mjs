@@ -106,6 +106,8 @@ async function installTrackingTags(directory) {
       if (!/<head\b[^>]*>/i.test(source)) throw new Error('Página sem head: ' + file);
       if (!/<\/body>/i.test(source)) throw new Error('Página sem fechamento de body: ' + file);
       const html = source
+        .replace(/<a\b[^>]*\bclass="whatsapp-float"[^>]*>/gi, tag =>
+          tag.replace(/href="[^"]*"/i, 'href="https://api.whatsapp.com/send?phone=5511961358267&amp;text=Tenho%20interesse%20na%20solu%C3%A7%C3%A3o%20da%20Bazhi"'))
         .replace(existingInsightTag, '')
         .replace(existingOpenaiPixel, '')
         .replace(/<head\b[^>]*>\s*/i, head => head.trimEnd() + '\n' + openaiPixel + '\n')
