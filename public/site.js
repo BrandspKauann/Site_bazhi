@@ -1,3 +1,14 @@
+// No Chrome para Android, priorize o WhatsApp Messenger em aparelhos com os dois apps.
+if (/Android/i.test(navigator.userAgent) && /Chrome\//.test(navigator.userAgent) && !/; wv\)/.test(navigator.userAgent)) {
+  document.querySelectorAll('a.whatsapp-float').forEach(link => {
+    const fallback = link.href;
+    const message = new URL(fallback).searchParams.get('text') || '';
+    link.href = 'intent://send?phone=5511961358267&text=' + encodeURIComponent(message)
+      + '#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url='
+      + encodeURIComponent(fallback) + ';end';
+  });
+}
+
 const menuButton = document.querySelector('.menu-toggle');
 const mainNav = document.querySelector('.hero-nav');
 function setNavigation(open) {
