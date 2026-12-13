@@ -1,3 +1,14 @@
+// Contentsquare tracking, loaded once per page.
+(() => {
+  const src = 'https://t.contentsquare.net/uxa/189856d5c2b57.js';
+  if (document.querySelector('script[src="' + src + '"]')) return;
+  window._uxa = window._uxa || [];
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = src;
+  document.head.appendChild(script);
+})();
+
 // No Chrome para Android, priorize o WhatsApp Messenger em aparelhos com os dois apps.
 if (/Android/i.test(navigator.userAgent) && /Chrome\//.test(navigator.userAgent) && !/; wv\)/.test(navigator.userAgent)) {
   document.querySelectorAll('a.whatsapp-float').forEach(link => {
