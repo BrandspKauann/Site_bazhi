@@ -17,8 +17,8 @@
         </button>
         <section class="bz-diag-entry">
           <div class="bz-diag-stripe" aria-hidden="true"><i></i><i></i><i></i></div>
-          <h2 id="bz-diag-title">Solicite seu diagnóstico gratuito</h2>
-          <p>Deixe seu contato e escolha o que mais incomoda sua empresa hoje.</p>
+          <h2 id="bz-diag-title">Quanto você vai economizar?</h2>
+          <p>Deixe seu contato. No diagnóstico gratuito, a Bazhi calcula em quantos meses seu sistema se paga.</p>
           <form class="bz-diag-form">
             <div class="bz-diag-pair">
               <label for="bz-diag-nome">Nome
@@ -45,7 +45,7 @@
             </label>
             <div class="bz-diag-error" role="alert" hidden></div>
             <button type="submit" class="bz-diag-action">
-              <span>Solicitar diagnóstico</span>
+              <span>Quero meu diagnóstico gratuito</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
             </button>
           </form>
@@ -147,7 +147,7 @@
       pending = false;
       form.removeAttribute('aria-busy');
       button.disabled = false;
-      label.textContent = 'Solicitar diagnóstico';
+      label.textContent = 'Quero meu diagnóstico gratuito';
     }
   }
 
