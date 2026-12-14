@@ -44,9 +44,9 @@
       </button>`;
     quote.innerHTML = `
       <div class="bq-config">
-        <div class="bq-brand"><div class="bz-diag-stripe"><i></i><i></i><i></i></div> BAZHI</div>
+        <div class="bq-brand"><div class="bz-diag-stripe"><i></i><i></i><i></i></div> BAZHI · <span id="bq-step"></span></div>
         <h2 id="bq-title" tabindex="-1">Cotação Online</h2>
-        <p>Veja quanto pode economizar com um sistema próprio sem mensalidade obrigatória de licença.</p>
+        <div class="bq-first"><h3>Qual sistema você quer?</h3><p>Veja quanto pode economizar com um sistema próprio sem mensalidade obrigatória de licença.</p>
         <div class="bq-products" role="group" aria-label="Produto">
           ${produto('crm','CRM próprio','<circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a7 5 0 0 1 14 0v2m0-16a3.5 3.5 0 0 1 0 7m2 2q4 1 4 6"/>')}
           ${produto('empresa','Empresarial completo','<path d="M3 21h18M5 21V4q0-1 1-1h8v18m0-12h5v12M8 7h3m-3 4h3m-3 4h3"/>')}
@@ -54,7 +54,10 @@
         <details class="bq-details"><summary>Ver funcionalidades <span id="bq-feat"></span></summary>
           <div class="bq-list"><div id="bq-features"></div></div>
         </details>
-        <h3>Plano de evolução <span>Opcional</span></h3>
+        </div>
+        <div class="bq-refbox"><h3>Assinaturas de referência</h3><p>Valores mensais ilustrativos das ferramentas que você pode substituir.</p>
+        <div id="bq-prices"></div><div id="bq-month"></div></div>
+        <div class="bq-second"><h3>Plano de evolução <span>Opcional</span></h3>
         <div class="bq-plans" role="group" aria-label="Plano de Evolução Tecnológica Contínua">
           ${[0,6,12].map(n => `<button type="button" data-term="${n}">
             <span><strong>${n ? n+' meses de evolução' : 'Somente implementação'}</strong>
@@ -73,9 +76,13 @@
           <p id="bq-help">A hospedagem está incluída durante o plano. Este custo só entra nos meses sem cobertura.</p>
           <p id="bq-warning" hidden role="alert">Digite de 0 a 999999,99. Mantivemos o último valor válido.</p></div>
         </details>
+        </div>
+        <div class="bq-contract"><h3 id="bq-name"></h3><div id="bq-costs"></div><p id="bq-service"></p></div>
+        <button type="button" class="bz-diag-action bq-advance"></button>
+        <button type="button" class="bq-previous"></button>
       </div>
       <div class="bq-panel">
-        <div class="bq-overline">Período de comparação</div>
+        <div class="bq-overline">Comparar custos ao longo de</div>
         <div class="bq-periods" role="group" aria-label="Período de comparação">
           ${[1,2,3,5].map(n=>`<button type="button" data-years="${n}">${periodo(n)}</button>`).join('')}
         </div>
@@ -83,15 +90,32 @@
           <div id="bq-label"></div><strong id="bq-saving"></strong>
           <div class="bq-return">${icone('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}<span id="bq-payback"></span></div>
         </div>
-        <div id="bq-graph"></div>
+        <div id="bq-after"></div><div id="bq-graph"></div>
         <div class="bq-stat"><i></i>Ferramentas por assinatura <b id="bq-rent"></b></div>
-        <div class="bq-stat bq-own"><i></i>Sistema próprio <b id="bq-total"></b></div>
+        <div class="bq-stat bq-own"><i></i>Custo total no período <b id="bq-total"></b></div>
         <div id="bq-breakdown"></div>
-        <details class="bq-details bq-refs"><summary>Assinaturas de referência <span id="bq-month"></span></summary>
-          <div id="bq-prices"></div></details>
+
         <button class="bz-diag-action bq-next" type="button">Solicitar diagnóstico gratuito ${seta}</button>
         <p class="bq-note">Estimativa com substituição integral, sem reajustes ou renovação do plano. APIs externas e manutenção adicional não incluídas.</p>
       </div>`;
+    let etapa = 1;
+    function trocar(n) {
+      etapa = n;
+      el.dataset.etapa = n;
+      $('#bq-step').textContent = 'ETAPA '+n+' DE 3';
+      $('.bq-first').hidden = n !== 1;
+      $('.bq-second').hidden = n !== 2;
+      $('.bq-contract').hidden = n === 1;
+      $('.bq-refbox').hidden = n === 2;
+      $('.bq-panel').hidden = n !== 3;
+      $('.bq-advance').hidden = n === 3;
+      $('.bq-advance').textContent = n === 1 ? 'Escolher implementação e suporte →' : 'Ver minha economia →';
+      $('.bq-previous').hidden = n === 1;
+      $('.bq-previous').textContent = n === 2 ? '← Voltar aos produtos' : '← Editar plano';
+      el.scrollTop = 0;
+      if (el.open) $('#bq-title').focus({preventScroll:true});
+    }
+    trocar(1);
     let anterior;
     function desenhar() {
       const { produto, meses, anos, infraCentavos } = escolha;
@@ -116,15 +140,22 @@
           const op = calcular({...escolha, meses:n});
           return `<p><strong>${n} meses · ${compacto(op.investimento)}</strong><br>${compacto(op.implementacao)} de implementação + ${n} × ${compacto(item.mensal)}</p>`;
         }).join('');
-        $('#bq-prices').innerHTML = [...item.itens,['Total por ano',12*mensal]].map(([nome,valor])=>`<div>${nome}<b>${reais(valor)}</b></div>`).join('');
-        texto('month',compacto(mensal)+'/mês');
+        $('#bq-prices').innerHTML = [...item.itens,['Total mensal',mensal]].map(([nome,valor])=>`<div>${nome}<b>${reais(valor)}</b></div>`).join('');
+        texto('month',compacto(mensal*12)+' por ano em assinaturas');
       }
+      texto('name',item.nome);
+      $('#bq-costs').innerHTML = '<div>Implementação <b>'+(implementacao ? compacto(implementacao) : 'Grátis')+'</b></div>'+
+        (meses ? '<div>Evolução tecnológica <b>'+meses+' × '+compacto(item.mensal)+'</b></div>' : '')+
+        '<div>Total contratado <b>'+compacto(investimento)+'</b></div>';
+      texto('service',meses ? 'Inclui hospedagem, suporte 24 horas e melhorias por '+meses+' meses. Depois, o sistema continua seu, sem licença mensal obrigatória.' : 'Pagamento único pela implementação. A licença de uso é permanente.');
       texto('infra-value',compacto(infraCentavos)+'/mês');
       texto('label',(economia < 0 ? 'Custo adicional' : economia === 0 ? 'Custos iguais' : 'Sua economia estimada')+' em '+periodo(anos));
       texto('saving',reais(Math.abs(economia)));
       quote.classList.toggle('bq-negative', economia < 0);
       const antes = retorno && retorno * mensal > custo(retorno);
-      texto('payback', retorno ? 'Retorno estimado em '+(antes ? 'menos de ' : '')+retorno.toLocaleString('pt-BR')+' meses' : 'Sem retorno apenas com essas assinaturas');
+      texto('payback', meses ? (retorno ? 'Com o plano, o investimento se paga no '+retorno.toLocaleString('pt-BR')+'º mês.' : 'Sem retorno apenas com essas assinaturas') : retorno ? 'Retorno estimado em '+(antes ? 'menos de ' : '')+retorno.toLocaleString('pt-BR')+' meses' : 'Sem retorno apenas com essas assinaturas');
+      if (meses && retorno && retorno > 12*anos) texto('payback','O custo inclui '+meses+' meses de serviços. Retorno previsto no '+retorno+'º mês.');
+      texto('after',meses && mensal > infraCentavos ? 'Após o plano, a economia estimada é de '+reais(mensal-infraCentavos)+' por mês.' : '');
       texto('rent',reais(assinaturas));
       texto('total',reais(total));
       const partes = [implementacao ? compacto(implementacao)+' de implementação' : 'Implementação grátis'];
@@ -137,6 +168,8 @@
     quote.addEventListener('click', event => {
       const btn = event.target.closest('button');
       if (!btn) return;
+      if (btn.classList.contains('bq-advance')) return trocar(etapa+1);
+      if (btn.classList.contains('bq-previous')) return trocar(etapa-1);
       if (btn.classList.contains('bq-next')) { mostrarEtapa(el,false); return; }
       if (btn.dataset.product) escolha.produto = btn.dataset.product;
       if (btn.dataset.term) escolha.meses = Number(btn.dataset.term);
@@ -150,6 +183,8 @@
       input.setAttribute('aria-invalid', String(!ok));
       $('#bq-warning').hidden = ok;
       $('.bq-next').disabled = !ok;
+      $('.bq-advance').disabled = !ok;
+      $('.bq-previous').disabled = !ok;
       if (!ok) return;
       escolha.infraCentavos = Math.round(Number(raw.replace(',','.'))*100);
       desenhar();

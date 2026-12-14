@@ -230,3 +230,18 @@ dialog.bazhi-diagnostico.bq-open { width:min(994px,calc(100% - 32px));border:0;b
   .bq-plans small,.bq-products span{font-size:11px;}
   .bq-plans b,.bq-details summary{font-size:12px;}
 }
+
+dialog.bq-open.bazhi-diagnostico:is([data-etapa="1"],[data-etapa="2"]){width:min(570px,calc(100% - 20px));background:white}
+.bq-open:not([data-etapa="3"]) .bz-quote{display:block}
+.bq-refbox,.bq-contract{margin:12px 0 16px;padding:13px 16px;border-radius:14px;background:#eff6f3}
+.bq-refbox h3,.bq-contract h3{margin:0 0 6px}
+.bz-quote .bq-config :is(.bq-contract,.bq-refbox) p{font-size:13px}
+.bq-refbox #bq-prices>div,#bq-costs>div{display:flex;justify-content:space-between;gap:8px;color:#253943;font-size:14px;padding:5px 0}
+.bq-refbox #bq-prices>div:last-child,#bq-costs>div:last-child{font-weight:750;border-top:1px solid #bed6cc;margin-top:6px;padding-top:9px;color:#006847}
+#bq-prices,#bq-service{margin-top:9px}
+#bq-month{font-size:13px;text-align:right;color:#006847}
+.bz-quote .bq-previous{display:block;background:none;border:none;color:#006847;font-weight:650;margin:12px auto 0;padding:6px}
+.bq-panel .bq-next{margin-top:18px}
+.bq-contract b,#bq-prices b{white-space:nowrap}
+@media(max-width:420px){.bq-refbox,.bq-contract{padding:12px 10px}.bq-refbox #bq-prices>div,#bq-costs>div{font-size:12px}.bz-quote .bq-advance{font-size:14px}}
+#bq-after:not(:empty){margin-top:12px;color:#75edba;font-size:14px;font-weight:600}
