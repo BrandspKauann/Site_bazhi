@@ -80,13 +80,34 @@ async function serve(req, res) {
     if (error.code !== 'ENOENT' && error.code !== 'ENOTDIR') throw error;
   }
   if (!metadata?.isFile()) return respond(res, 404, { erro: 'Página não encontrada.' });
-  res.writeHead(200, {
-    'Content-Type': mimeTypes[path.extname(file).toLowerCase()] || 'application/octet-stream',
+  const ext = path.extname(file).toLowerCase();
+  const headers = {
+    'Content-Type': mimeTypes[ext] || 'application/octet-stream',
     'Content-Length': metadata.size,
     'Cache-Control': 'no-cache'
-  });
+  };
+  // Permite avançar ou voltar no vídeo durante a prévia local.
+  let range;
+  if (ext === '.mp4') {
+    headers['Accept-Ranges'] = 'bytes';
+    const match = /^bytes=(\d*)-(\d*)$/i.exec(req.headers.range ?? '');
+    if (req.method === 'GET' && match && (match[1] || match[2])) {
+      const start = match[1] ? Number(match[1]) : Math.max(0, metadata.size - Number(match[2]));
+      const end = match[1] && match[2] ? Math.min(Number(match[2]), metadata.size - 1) : metadata.size - 1;
+      if (start > end) {
+        res.writeHead(416, { 'Content-Range': 'bytes */' + metadata.size });
+        return res.end();
+      }
+      range = { start, end };
+      headers['Content-Range'] = 'bytes ' + start + '-' + end + '/' + metadata.size;
+      headers['Content-Length'] = end - start + 1;
+    }
+  }
+  res.writeHead(range ? 206 : 200, headers);
   if (req.method === 'HEAD') return res.end();
-  createReadStream(file).on('error', () => res.destroy()).pipe(res);
+  const stream = createReadStream(file, range);
+  res.on('close', () => stream.destroy());
+  stream.on('error', () => res.destroy()).pipe(res);
 }
 
 const server = createServer((req, res) => {

@@ -12,115 +12,151 @@
   const calculadora = import('/cotacao.mjs').catch(() => null);
   const escolha = { produto: 'empresa', meses: 0, anos: 5, infraCentavos: 0 };
   const seta = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>';
-  const crm = [
-    'Usuários ilimitados', 'Automações comerciais', 'Disparos automáticos de e-mails',
-    'Propostas comerciais', 'Gestão de tarefas e produtos', 'Integrações comerciais',
-    'Distribuição de leads pelo WhatsApp em tempo real', 'Rastreamento da origem dos leads',
-    'Painéis e indicadores', 'Funções personalizadas conforme o escopo'
+  const icones = {
+    crm:'M4 20v-1a6 5 0 0 1 12 0v1M14 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4a3 3 0 0 1 0 6m1 4q4 1 4 6',
+    empresa:'M3 21h18M5 21V4q0-1 1-1h8v18m0-12h5v12M8 7h2m-2 4h2m-2 4h2',
+    mensagem:'M3 5h18v14H3zM3 6l9 7 9-7',
+    fluxo:'M4 3h6v6H4zM14 15h6v6h-6zM7 9v7q0 2 2 2h5m0-12h3v5m-2-2 2 2 2-2',
+    grafico:'M4 4v16h16M8 16v-4m5 4V6m5 10V9',
+    controle:'M3 6h9m4 0h5M3 12h3m4 0h11M3 18h11m4 0h3M12 4v4h4V4zM6 10v4h4v-4zM14 16v4h4v-4z',
+    suporte:'M3 14v-3a9 9 0 0 1 18 0v4q0 5-6 5h-3M3 11h4v6H5q-2 0-2-2zM21 11h-4v6h2q2 0 2-2z',
+    seguranca:'M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-6',
+    calendario:'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M8 15l3 3 5-5',
+    relogio:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 6v6l4 2'
+  };
+  const icone = nome => `<svg viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icones[nome]}"/></svg>`;
+  const compacto = cents => (cents / 100).toLocaleString('pt-BR', {style:'currency',currency:'BRL',minimumFractionDigits:cents % 100 ? 2 : 0,maximumFractionDigits:2});
+  const recursos = {
+    crm: [
+      ['crm','Vendas com usuários ilimitados','Acompanhe contatos, funil de vendas e tarefas de cada vendedor.'],
+      ['fluxo','Leads no WhatsApp','Distribua leads em tempo real e veja de onde veio cada oportunidade.'],
+      ['mensagem','E-mails e propostas','Automatize e-mails comerciais e monte propostas com seu catálogo de produtos.'],
+      ['grafico','Indicadores de vendas','Confira resultados e negociações por vendedor em um só painel.'],
+      ['controle','CRM sob medida','Integrações e funções personalizadas conforme o escopo do projeto.']
+    ],
+    empresa: [
+      ['crm','CRM completo e usuários ilimitados','Funil, tarefas, produtos, propostas e distribuição de leads pelo WhatsApp com rastreamento da origem.'],
+      ['mensagem','Marketing e prospecção','E-mail marketing, campanhas de inbound e outbound e disparos automáticos.'],
+      ['fluxo','Automação entre equipes','Conecte vendas, operação e financeiro sem redigitar os pedidos.'],
+      ['empresa','RH e financeiro','Gerencie sua equipe, acompanhe cobranças e organize as contas da empresa.'],
+      ['grafico','Gestão integrada','Painéis por departamento, integrações e funções personalizadas conforme o escopo.']
+    ]
+  };
+  const servicos = [
+    ['controle','Desenvolvimento contínuo','Novas funções e pedidos ilimitados de melhorias, executados por prioridade.'],
+    ['suporte','Suporte 24 horas','Central de suporte, treinamento da equipe e reuniões de alinhamento ilimitadas.'],
+    ['seguranca','Hospedagem e segurança','Site e sistema hospedados durante o plano, migração de dados, backups e atualizações.'],
+    ['fluxo','Integrações e IA','Automações, agentes de IA, integrações entre ferramentas, pixels, tags e eventos de conversão.'],
+    ['grafico','Consultoria tecnológica','Análise de custos, documentação técnica atualizada e relatórios mensais de evolução.']
   ];
-  const adicionais = [
-    'E-mail marketing', 'Inbound e outbound marketing', 'Automação de processos empresariais',
-    'Gestão de RH', 'Gestão financeira', 'Departamentos integrados',
-    'Indicadores empresariais', 'Integração entre todos os módulos'
-  ];
-  const beneficios = [
-    'Novas funcionalidades', 'Solicitações ilimitadas, executadas por prioridade',
-    'Suporte 24 horas e central de suporte', 'Reuniões de alinhamento ilimitadas',
-    'Hospedagem do site e do sistema durante o contrato', 'Automações e agentes de IA',
-    'Gestão de pixels, tags e eventos de conversão', 'Consultoria tecnológica e redução de custos',
-    'Treinamento da equipe', 'Migração de dados', 'Backups, segurança e atualizações',
-    'Documentação técnica atualizada', 'Relatórios mensais de evolução', 'Integrações comerciais e empresariais'
-  ];
-  const lista = itens => '<ul>' + itens.map(texto => '<li>' + texto + '</li>').join('') + '</ul>';
-  const icone = path => '<svg viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + '</svg>';
-  const compacto = cents => (cents / 100).toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:cents % 100 ? 2 : 0, maximumFractionDigits:2});
+  const lista = itens => itens.map(([nome,titulo,descricao]) =>
+    `<li><span>${icone(nome)}</span><div><strong>${titulo}</strong><p>${descricao}</p></div></li>`).join('');
 
-  function montarCotacao(el, { calcular, reais, periodo, produtos }) {
+  function montarCotacao(el, { calcular, periodo, produtos }) {
     const $ = selector => el.querySelector(selector);
     const quote = $('.bz-quote');
-    const produto = (key, nome, svg) => `
-      <button type="button" data-product="${key}">
-        ${icone(svg)}<strong>${nome}</strong><span>${compacto(produtos[key].preco)} sem plano</span>
-      </button>`;
+    const texto = (id,v) => { $('#bq-'+id).textContent = v; };
+    const produto = key => `<button type="button" data-product="${key}">
+      ${icone(key)}<strong>${produtos[key].nome}</strong>
+      <small>${compacto(produtos[key].preco)} sem plano</small></button>`;
     quote.innerHTML = `
-      <div class="bq-config">
-        <div class="bq-brand"><div class="bz-diag-stripe"><i></i><i></i><i></i></div> BAZHI · <span id="bq-step"></span></div>
-        <h2 id="bq-title" tabindex="-1">Cotação Online</h2>
-        <div class="bq-first"><h3>Qual sistema você quer?</h3><p>Veja quanto pode economizar com um sistema próprio sem mensalidade obrigatória de licença.</p>
-        <div class="bq-products" role="group" aria-label="Produto">
-          ${produto('crm','CRM próprio','<circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a7 5 0 0 1 14 0v2m0-16a3.5 3.5 0 0 1 0 7m2 2q4 1 4 6"/>')}
-          ${produto('empresa','Empresarial completo','<path d="M3 21h18M5 21V4q0-1 1-1h8v18m0-12h5v12M8 7h3m-3 4h3m-3 4h3"/>')}
+      <div class="bq-main">
+        <div class="bq-kicker"><img src="/assets/bazhi-simbolo.png" width="28" height="25" alt="Bazhi">
+          Cotação Online <span id="bq-step"></span></div>
+        <h2 id="bq-title" tabindex="-1"></h2>
+        <div class="bq-first">
+          <div class="bq-products" role="group" aria-label="Sistema">
+            ${produto('crm')}${produto('empresa')}
+          </div>
+          <h3>O que vem no seu sistema</h3>
+          <ul class="bq-list" id="bq-features"></ul>
         </div>
-        <details class="bq-details"><summary>Ver funcionalidades <span id="bq-feat"></span></summary>
-          <div class="bq-list"><div id="bq-features"></div></div>
-        </details>
+        <div class="bq-second" hidden>
+          <p id="bq-product"></p>
+          <div class="bq-plan-head"><span>Modalidade</span><span>Implementação</span></div>
+          <div class="bq-plans" role="group" aria-label="Condição de implementação">
+            ${[0,6,12].map(n=>`<button type="button" data-term="${n}">
+              <span><strong>${n ? 'Evolução por '+n+' meses' : 'Somente implementação'}</strong><small></small></span>
+              <b></b></button>`).join('')}
+          </div>
+          <div class="bq-amount" aria-live="polite">
+            <span>Implementação</span><strong id="bq-implementation"></strong>
+            <p id="bq-subscription"></p>
+          </div>
+          <p class="bq-note">A licença é permanente. Se contratar um plano, você pode continuar usando o sistema depois que os serviços terminarem.</p>
         </div>
-        <div class="bq-refbox"><h3>Assinaturas de referência</h3><p>Valores mensais ilustrativos das ferramentas que você pode substituir.</p>
-        <div id="bq-prices"></div><div id="bq-month"></div></div>
-        <div class="bq-second"><h3>Plano de evolução <span>Opcional</span></h3>
-        <div class="bq-plans" role="group" aria-label="Plano de Evolução Tecnológica Contínua">
-          ${[0,6,12].map(n => `<button type="button" data-term="${n}">
-            <span><strong>${n ? n+' meses de evolução' : 'Somente implementação'}</strong>
-            <small>${n === 0 ? 'Pagamento único' : n === 6 ? '' : 'Implementação gratuita'}</small></span>
-            <b></b></button>`).join('')}
+        <div class="bq-third" hidden>
+          <div class="bq-amount">
+            <span>Implementação</span><strong id="bq-recap-implementation"></strong>
+            <div id="bq-discount"></div>
+          </div>
+          <div class="bq-bill"><span>Evolução tecnológica</span><b id="bq-recap-plan"></b></div>
+          <div class="bq-bill"><span>Licenciamento</span><b>Sem mensalidade</b></div>
+          <p id="bq-service"></p>
+          <details class="bq-extra">
+            <summary>Infraestrutura fora do plano <span id="bq-infra-value"></span></summary>
+            <label for="bq-infra">Custo mensal estimado em reais (opcional)</label>
+            <input type="text" inputmode="decimal" id="bq-infra" maxlength="10" placeholder="0,00" aria-describedby="bq-help bq-warning">
+            <p id="bq-help">Só entra na simulação nos meses sem hospedagem incluída.</p>
+            <p id="bq-warning" hidden role="alert">Informe um valor entre 0 e 999.999,99.</p>
+          </details>
+          <div class="bq-benefit" aria-live="polite">
+            <span id="bq-label"></span><strong id="bq-saving"></strong><p id="bq-explanation"></p>
+          </div>
         </div>
-        <details class="bq-details"><summary>O que inclui o plano de evolução?</summary>
-          <div class="bq-list"><strong>Plano de Evolução Tecnológica Contínua</strong>
-          <p>Conte com a Bazhi como seu departamento de tecnologia durante o contrato.</p>
-          <div id="bq-terms"></div>${lista(beneficios)}
-          <p>O escopo e os limites de atendimento são definidos na proposta.</p></div>
-        </details>
-        <details class="bq-details bq-extra"><summary>Infraestrutura fora do plano <span id="bq-infra-value"></span></summary>
-          <div class="bq-list"><label for="bq-infra">Custo mensal opcional em reais</label>
-          <input type="text" inputmode="decimal" id="bq-infra" maxlength="9" placeholder="0,00" aria-describedby="bq-help">
-          <p id="bq-help">A hospedagem está incluída durante o plano. Este custo só entra nos meses sem cobertura.</p>
-          <p id="bq-warning" hidden role="alert">Digite de 0 a 999999,99. Mantivemos o último valor válido.</p></div>
-        </details>
-        </div>
-        <div class="bq-contract"><h3 id="bq-name"></h3><div id="bq-costs"></div><p id="bq-service"></p></div>
-        <button type="button" class="bz-diag-action bq-advance"></button>
-        <button type="button" class="bq-previous"></button>
       </div>
       <div class="bq-panel">
-        <div class="bq-overline">Comparar custos ao longo de</div>
-        <div class="bq-periods" role="group" aria-label="Período de comparação">
-          ${[1,2,3,5].map(n=>`<button type="button" data-years="${n}">${periodo(n)}</button>`).join('')}
+        <div class="bq-tools">
+          <h3>Assinaturas externas</h3>
+          <p>Preços mensais de referência por ferramenta</p>
+          <div id="bq-prices"></div>
+          <div class="bq-month"><span>Total mensal</span><b id="bq-month"></b></div>
+          <div class="bq-periods" role="group" aria-label="Prazo das assinaturas">
+            ${[1,2,3,5].map(n=>`<button type="button" data-years="${n}">${periodo(n)}</button>`).join('')}
+          </div>
+          <div class="bq-projection" aria-live="polite">
+            <span id="bq-period"></span>
+            <strong id="bq-rent"></strong><strong id="bq-recap-rent" hidden></strong>
+          </div>
+          <div id="bq-graph"></div>
+          <p class="bq-note">Gasto acumulado em reais, sem reajustes. A projeção considera apenas as ferramentas externas.</p>
         </div>
-        <div class="bq-results" aria-live="polite" aria-atomic="true">
-          <div id="bq-label"></div><strong id="bq-saving"></strong>
-          <div class="bq-return">${icone('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}<span id="bq-payback"></span></div>
+        <div class="bq-support" hidden>
+          <h3>O que o plano inclui</h3>
+          <p>Uma equipe de tecnologia para acompanhar sua empresa durante o contrato.</p>
+          <ul id="bq-terms" class="bq-list">${lista(servicos)}</ul>
+          <p class="bq-note">Escopo, prazos e limites de atendimento são definidos na proposta.</p>
         </div>
-        <div id="bq-after"></div><div id="bq-graph"></div>
-        <div class="bq-stat"><i></i>Ferramentas por assinatura <b id="bq-rent"></b></div>
-        <div class="bq-stat bq-own"><i></i>Custo total no período <b id="bq-total"></b></div>
-        <div id="bq-breakdown"></div>
-
-        <button class="bz-diag-action bq-next" type="button">Solicitar diagnóstico gratuito ${seta}</button>
-        <p class="bq-note">Estimativa com substituição integral, sem reajustes ou renovação do plano. APIs externas e manutenção adicional não incluídas.</p>
+        <div class="bq-actions">
+          <button type="button" class="bq-previous" hidden>← Voltar</button>
+          <button type="button" class="bz-diag-action bq-advance"><span></span>${seta}</button>
+          <button type="button" class="bz-diag-action bq-next" hidden>Solicitar diagnóstico gratuito ${seta}</button>
+        </div>
       </div>`;
     let etapa = 1;
     function trocar(n) {
       etapa = n;
-      el.dataset.etapa = n;
-      $('#bq-step').textContent = 'ETAPA '+n+' DE 3';
+      el.dataset.etapa = String(n);
+      texto('step','Etapa '+n+' de 3');
+      texto('title',['Escolha seu sistema','Como quer começar?',produtos[escolha.produto].nome][n-1]);
       $('.bq-first').hidden = n !== 1;
       $('.bq-second').hidden = n !== 2;
-      $('.bq-contract').hidden = n === 1;
-      $('.bq-refbox').hidden = n === 2;
-      $('.bq-panel').hidden = n !== 3;
+      $('.bq-third').hidden = n !== 3;
+      $('.bq-tools').hidden = n === 2;
+      $('.bq-support').hidden = n !== 2;
+      $('#bq-rent').hidden = n !== 1;
+      $('#bq-recap-rent').hidden = n !== 3;
       $('.bq-advance').hidden = n === 3;
-      $('.bq-advance').textContent = n === 1 ? 'Escolher implementação e suporte →' : 'Ver minha economia →';
+      $('.bq-next').hidden = n !== 3;
+      $('.bq-advance span').textContent = n === 1 ? 'Ver opções de implementação' : 'Ver cotação';
       $('.bq-previous').hidden = n === 1;
-      $('.bq-previous').textContent = n === 2 ? '← Voltar aos produtos' : '← Editar plano';
       el.scrollTop = 0;
       if (el.open) $('#bq-title').focus({preventScroll:true});
     }
-    trocar(1);
     let anterior;
     function desenhar() {
       const { produto, meses, anos, infraCentavos } = escolha;
-      const {item,mensal,implementacao,investimento,custo,assinaturas,total,economia,retorno} = calcular(escolha);
-      const texto = (id,v) => { $('#bq-'+id).textContent = v; };
+      const {item,mensal,implementacao,assinaturas,economia,retorno} = calcular(escolha);
       for (const [attr, value] of [['product',produto],['term',meses],['years',anos]]) {
         for (const btn of quote.querySelectorAll('[data-'+attr+']')) {
           btn.setAttribute('aria-pressed', String(btn.dataset[attr] === String(value)));
@@ -128,49 +164,48 @@
       }
       if (anterior !== produto) {
         anterior = produto;
-        const completo = produto === 'empresa';
-        texto('feat', completo ? 'do empresarial' : 'do CRM');
-        $('#bq-features').innerHTML = (completo ? '<strong>Tudo do CRM, mais</strong>'+lista(adicionais)+'<strong>CRM incluído</strong>' : '') + lista(crm);
+        $('#bq-features').innerHTML = lista(recursos[produto]);
+        texto('product',item.nome+' · Escolha se quer incluir suporte e melhorias após a entrega.');
         for (const btn of quote.querySelectorAll('[data-term]')) {
           const n = Number(btn.dataset.term);
-          btn.querySelector('b').textContent = n ? compacto(item.mensal)+'/mês' : compacto(item.preco);
+          const valor = calcular({...escolha, meses:n}).implementacao;
+          btn.querySelector('small').textContent = n ? compacto(item.mensal)+'/mês · '+(valor ? '50% de desconto na implementação' : 'Implementação grátis') : 'Pagamento único';
+          btn.querySelector('b').textContent = n ? compacto(valor) : compacto(item.preco);
         }
-        $('[data-term="6"] small').textContent = 'Implementação por ' + compacto(item.preco / 2) + ' (−50%)';
-        $('#bq-terms').innerHTML = [6,12].map(n => {
-          const op = calcular({...escolha, meses:n});
-          return `<p><strong>${n} meses · ${compacto(op.investimento)}</strong><br>${compacto(op.implementacao)} de implementação + ${n} × ${compacto(item.mensal)}</p>`;
-        }).join('');
-        $('#bq-prices').innerHTML = [...item.itens,['Total mensal',mensal]].map(([nome,valor])=>`<div>${nome}<b>${reais(valor)}</b></div>`).join('');
-        texto('month',compacto(mensal*12)+' por ano em assinaturas');
+        $('#bq-prices').innerHTML = item.itens.map(([nome,valor])=>`<div><span>${nome}</span><b>${compacto(valor)}</b></div>`).join('');
+        texto('month',compacto(mensal));
       }
-      texto('name',item.nome);
-      $('#bq-costs').innerHTML = '<div>Implementação <b>'+(implementacao ? compacto(implementacao) : 'Grátis')+'</b></div>'+
-        (meses ? '<div>Evolução tecnológica <b>'+meses+' × '+compacto(item.mensal)+'</b></div>' : '')+
-        '<div>Total contratado <b>'+compacto(investimento)+'</b></div>';
-      texto('service',meses ? 'Inclui hospedagem, suporte 24 horas e melhorias por '+meses+' meses. Depois, o sistema continua seu, sem licença mensal obrigatória.' : 'Pagamento único pela implementação. A licença de uso é permanente.');
+      const servico = meses ? compacto(item.mensal)+'/mês por '+meses+' meses' : 'Sem plano';
+      texto('implementation',compacto(implementacao));
+      texto('recap-implementation',compacto(implementacao));
+      texto('subscription',meses ? 'Plano de evolução · '+servico : 'Sem mensalidade de evolução');
+      texto('discount',meses ? 'Desconto de '+compacto(item.preco-implementacao)+' na implementação' : 'Pagamento único');
+      texto('recap-plan',servico);
+      texto('service',meses ? 'O plano inclui hospedagem, suporte e melhorias por '+meses+' meses. Depois, a licença continua sua.' : 'Você recebe código-fonte, documentação e acessos. Hospedagem e manutenção são à parte.');
       texto('infra-value',compacto(infraCentavos)+'/mês');
-      texto('label',(economia < 0 ? 'Custo adicional' : economia === 0 ? 'Custos iguais' : 'Sua economia estimada')+' em '+periodo(anos));
-      texto('saving',reais(Math.abs(economia)));
-      quote.classList.toggle('bq-negative', economia < 0);
-      const antes = retorno && retorno * mensal > custo(retorno);
-      texto('payback', meses ? (retorno ? 'Com o plano, o investimento se paga no '+retorno.toLocaleString('pt-BR')+'º mês.' : 'Sem retorno apenas com essas assinaturas') : retorno ? 'Retorno estimado em '+(antes ? 'menos de ' : '')+retorno.toLocaleString('pt-BR')+' meses' : 'Sem retorno apenas com essas assinaturas');
-      if (meses && retorno && retorno > 12*anos) texto('payback','O custo inclui '+meses+' meses de serviços. Retorno previsto no '+retorno+'º mês.');
-      texto('after',meses && mensal > infraCentavos ? 'Após o plano, a economia estimada é de '+reais(mensal-infraCentavos)+' por mês.' : '');
-      texto('rent',reais(assinaturas));
-      texto('total',reais(total));
-      const partes = [implementacao ? compacto(implementacao)+' de implementação' : 'Implementação grátis'];
-      if (meses) partes.push(meses+' × '+compacto(item.mensal));
-      if (total > investimento) partes.push(compacto(total-investimento)+' de infraestrutura');
-      texto('breakdown',partes.join(' + '));
-      texto('selection',item.nome+' · '+(meses ? 'Evolução por '+meses+' meses' : 'Somente implementação')+' · '+reais(total)+' em '+periodo(anos));
-      grafico($('#bq-graph'), anos*12, mensal, custo);
+      texto('period','Assinaturas em '+periodo(anos));
+      texto('rent',compacto(assinaturas));
+      texto('recap-rent',compacto(assinaturas));
+      // A projeção cobre só as assinaturas externas. Não apresentar o valor
+      // bruto evitado como se fosse economia líquida do contrato.
+      const beneficio = meses ? mensal - infraCentavos : economia;
+      const rotulo = beneficio < 0 ? 'Custo adicional' : beneficio === 0 ? 'Diferença' : 'Economia estimada';
+      texto('label',rotulo+(meses ? ' por mês após o plano' : ' em '+periodo(anos)));
+      texto('saving',compacto(Math.abs(beneficio)));
+      $('.bq-benefit').classList.toggle('bq-negative',beneficio < 0);
+      const prazo = retorno && retorno * (mensal-infraCentavos) > implementacao ? 'menos de ' : '';
+      texto('explanation',meses
+        ? 'A partir do '+(meses+1)+'º mês, sem renovação. Desconta a infraestrutura informada e supõe a substituição de todas as ferramentas.'
+        : (retorno ? 'Retorno estimado em '+prazo+retorno.toLocaleString('pt-BR')+' meses.' : 'Sem retorno apenas com as assinaturas.')+' Considera a troca integral e a infraestrutura informada.');
+      texto('selection',item.nome+' · Implementação '+compacto(implementacao)+' · '+servico);
+      grafico($('#bq-graph'), anos, mensal);
     }
     quote.addEventListener('click', event => {
       const btn = event.target.closest('button');
       if (!btn) return;
       if (btn.classList.contains('bq-advance')) return trocar(etapa+1);
       if (btn.classList.contains('bq-previous')) return trocar(etapa-1);
-      if (btn.classList.contains('bq-next')) { mostrarEtapa(el,false); return; }
+      if (btn.classList.contains('bq-next')) return mostrarEtapa(el,false);
       if (btn.dataset.product) escolha.produto = btn.dataset.product;
       if (btn.dataset.term) escolha.meses = Number(btn.dataset.term);
       if (btn.dataset.years) escolha.anos = Number(btn.dataset.years);
@@ -178,35 +213,36 @@
     });
     const input = $('#bq-infra');
     input.addEventListener('input', () => {
-      const raw = input.value.trim().replace(/\.(?=\d{3}(?:,|$))/g,'');
-      const ok = /^\d{0,6}([.,]\d{0,2})?$/.test(raw) && !/^[.,]$/.test(raw);
-      input.setAttribute('aria-invalid', String(!ok));
+      const valor = input.value.trim();
+      const raw = /^\d{1,3}\.\d{3}(,\d{0,2})?$/.test(valor) ? valor.replace('.', '') : valor;
+      const ok = raw === '' || /^\d{1,6}([.,]\d{0,2})?$/.test(raw);
+      input.setAttribute('aria-invalid',String(!ok));
       $('#bq-warning').hidden = ok;
       $('.bq-next').disabled = !ok;
-      $('.bq-advance').disabled = !ok;
-      $('.bq-previous').disabled = !ok;
+      $('.bq-benefit').hidden = !ok;
       if (!ok) return;
       escolha.infraCentavos = Math.round(Number(raw.replace(',','.'))*100);
       desenhar();
     });
+    $('.bq-extra').addEventListener('toggle', event => {
+      if (!event.target.open && !$('#bq-warning').hidden) {
+        input.value = (escolha.infraCentavos/100).toFixed(2).replace('.',',');
+        input.dispatchEvent(new Event('input'));
+      }
+    });
     $('.bq-back').addEventListener('click', () => mostrarEtapa(el,true));
     desenhar();
+    el.addEventListener('close', () => { if (completed) trocar(1); });
+    trocar(1);
   }
-
-  function grafico(destino, fim, mensal, custo) {
-    const max = Math.max(fim*mensal,custo(fim));
-    const x = m => 6 + 366*m/fim;
-    const y = valor => 100 - 91*valor/max;
-    const curva = fn => Array.from({length:fim+1},(_,m) => x(m).toFixed(2)+','+y(fn(m)).toFixed(2)).join(' ');
-    const marcas = fim === 12 ? [0,3,6,9,12] : Array.from({length:fim/12+1},(_,i)=>12*i);
-    const linha = (fn, cor) => `<polyline points="${curva(fn)}" fill="none" stroke="${cor}" stroke-width="2.8" stroke-linejoin="round"/>
-      <circle cx="372" cy="${y(fn(fim))}" r="4" fill="${cor}" stroke="#10212a" stroke-width="1.5"/>`;
-    destino.innerHTML = `<svg aria-hidden="true" viewBox="0 0 378 108">
-      <defs><linearGradient id="bq-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#53e4ad" stop-opacity=".28"/><stop offset="1" stop-color="#53e4ad" stop-opacity=".03"/></linearGradient></defs>
-      ${[10,40,70,100].map(h=>`<path d="M6 ${h}H372" stroke="#ffffff26" stroke-dasharray="3 4"/>`).join('')}
-      <polygon fill="url(#bq-fill)" points="6,100 372,${y(fim*mensal)} ${curva(custo).split(' ').reverse().join(' ')}"/>
-      ${linha(m=>m*mensal,'#ffd338')}${linha(custo,'#53e4ad')}</svg>
-      <div>${marcas.map(m=>'<span>'+(m===0?'Início':fim===12?m+' m':m/12+'a')+'</span>').join('')}</div>`;
+  function grafico(destino, anos, mensal) {
+    const passo = anos === 1 ? 3 : anos === 2 ? 6 : 12;
+    const barras = anos*12/passo;
+    destino.innerHTML = Array.from({length:barras},(_,i) => {
+      const mes = (i+1)*passo;
+      const legenda = passo < 12 ? mes+' meses' : 'Ano '+(i+1);
+      return `<div><b>${compacto(mes*mensal).replace(/^R\$\s*/, '')}</b><i style="height:${(i+1)/barras*66}px"></i><span>${legenda}</span></div>`;
+    }).join('');
   }
 
   function mostrarEtapa(el, cotar) {
@@ -392,8 +428,10 @@
     syncDialog();
   }
 
-  function openAutomaticPrompt() {
-    if (automaticHandled) return;
+  async function openAutomaticPrompt() {
+    await calculadora;
+    if (automaticHandled || Array.from(document.querySelectorAll('.bz-video-player video'))
+      .some(video => watchedVideos.has(video) && !video.ended && !video.error)) return;
     cancelAutomaticPrompt();
     if (pending || completed || dialog?.open || onFormRoute()) return;
     openDiagnostic(document.activeElement);
@@ -431,6 +469,13 @@
   });
 
   // Starting the presentation replaces the timer with its end-of-video prompt.
+  document.addEventListener('click', event => {
+    const video = event.target.closest?.('.bz-video-play')?.closest('.bz-video-player')?.querySelector('video');
+    if (!automaticHandled && video) {
+      clearTimeout(automaticTimer);
+      watchedVideos.add(video);
+    }
+  }, true);
   document.addEventListener('play', event => {
     const video = event.target;
     if (automaticHandled || !video.matches?.('.bz-video-player video')) return;
