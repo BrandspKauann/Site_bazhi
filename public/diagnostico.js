@@ -12,196 +12,151 @@
   const calculadora = import('/cotacao.mjs').catch(() => null);
   const escolha = { produto: 'empresa', meses: 0, anos: 5, infraCentavos: 0 };
   const seta = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>';
-  const icones = {
-    crm:'M4 20v-1a6 5 0 0 1 12 0v1M14 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4a3 3 0 0 1 0 6m1 4q4 1 4 6',
-    empresa:'M3 21h18M5 21V4q0-1 1-1h8v18m0-12h5v12M8 7h2m-2 4h2m-2 4h2',
-    mensagem:'M3 5h18v14H3zM3 6l9 7 9-7',
-    fluxo:'M4 3h6v6H4zM14 15h6v6h-6zM7 9v7q0 2 2 2h5m0-12h3v5m-2-2 2 2 2-2',
-    grafico:'M4 4v16h16M8 16v-4m5 4V6m5 10V9',
-    controle:'M3 6h9m4 0h5M3 12h3m4 0h11M3 18h11m4 0h3M12 4v4h4V4zM6 10v4h4v-4zM14 16v4h4v-4z',
-    suporte:'M3 14v-3a9 9 0 0 1 18 0v4q0 5-6 5h-3M3 11h4v6H5q-2 0-2-2zM21 11h-4v6h2q2 0 2-2z',
-    seguranca:'M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-6',
-    calendario:'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M8 15l3 3 5-5',
-    relogio:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 6v6l4 2'
-  };
-  const icone = nome => `<svg viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icones[nome]}"/></svg>`;
-  const compacto = cents => (cents / 100).toLocaleString('pt-BR', {style:'currency',currency:'BRL',minimumFractionDigits:cents % 100 ? 2 : 0,maximumFractionDigits:2});
-  const recursos = {
-  crm: [
-    ['crm', 'Usuários ilimitados', 'Inclua toda a equipe no funil de vendas sem pagar por vendedor.'],
-    ['fluxo', 'Leads no WhatsApp', 'Rastreie a origem de cada lead e distribua os contatos em tempo real pelo WhatsApp.'],
-    ['mensagem', 'Vendas no automático', 'Automatize tarefas e disparos de e-mail. Gere propostas com seu catálogo de produtos.'],
-    ['grafico', 'Painel de vendas', 'Veja quais canais trazem clientes e quanto cada vendedor fechou.'],
-    ['controle', 'CRM sob medida', 'Escolha as integrações e funções personalizadas que entram no projeto.']
-  ],
-  empresa: [
-    ['crm', 'Tudo do CRM próprio', 'Usuários ilimitados, funil, rastreamento de leads, WhatsApp, tarefas, produtos e propostas.'],
-    ['mensagem', 'Marketing e prospecção', 'Atraia clientes com inbound, prospecte com outbound e automatize campanhas de e-mail marketing.'],
-    ['fluxo', 'Processos integrados', 'Conecte todos os módulos e automatize a passagem do pedido de vendas para a operação e a cobrança.'],
-    ['empresa', 'RH e financeiro', 'Organize os dados da equipe e controle contas a pagar e a receber.'],
-    ['grafico', 'Indicadores da empresa', 'Acompanhe resultados por departamento e veja como as vendas afetam o caixa.']
-  ]
-};
+  const compacto = centavos => (centavos / 100).toLocaleString('pt-BR', {
+    style: 'currency', currency: 'BRL', maximumFractionDigits: 0, minimumFractionDigits: 0
+  });
 
-  const servicos = [
-    ['controle','Desenvolvimento contínuo','Novas funções e pedidos ilimitados de melhorias, executados por prioridade.'],
-    ['suporte','Suporte 24 horas','Central de suporte, treinamento da equipe e reuniões de alinhamento ilimitadas.'],
-    ['seguranca','Hospedagem e segurança','Site e sistema hospedados durante o plano, migração de dados, backups e atualizações.'],
-    ['fluxo','Integrações e IA','Automações, agentes de IA, integrações entre ferramentas, pixels, tags e eventos de conversão.'],
-    ['grafico','Consultoria tecnológica','Análise de custos, documentação técnica atualizada e relatórios mensais de evolução.']
-  ];
-  const resumoMovel = {
+  // Cada linha do empresarial acompanha a mesma ferramenta da tabela de referência.
+  const recursos = {
     empresa: [
-      'CRM com usuários ilimitados, tarefas, funil, propostas e produtos',
-      'Origem e distribuição de leads via WhatsApp',
-      'E-mail marketing, inbound e outbound',
-      'Automação de processos, RH e financeiro',
-      'Departamentos integrados e painéis de gestão'
+      ['CRM completo', 'Funil, WhatsApp e usuários ilimitados', 'CRM e WhatsApp'],
+      ['E-mail marketing', 'Campanhas, prospecção e envios automáticos'],
+      ['Automação de processos', 'Vendas, operação e cobrança integradas', 'Automações'],
+      ['Gestão de RH', 'Equipe e departamentos em um só lugar'],
+      ['Financeiro', 'Contas a pagar, a receber e indicadores']
     ],
     crm: [
-      'Usuários ilimitados e funil de vendas',
-      'Origem dos leads e distribuição pelo WhatsApp',
-      'E-mails automáticos, propostas e produtos',
-      'Tarefas, automações e indicadores de vendas',
-      'Integrações e funções sob medida'
-    ],
-    plano: [
-      'Novas funções e pedidos ilimitados por prioridade',
-      'Suporte 24h, treinamento e reuniões ilimitadas',
-      'Hospedagem, migração, backups e segurança',
-      'Integrações, agentes de IA, automações e pixels',
-      'Consultoria, documentação e relatórios mensais'
+      ['Usuários ilimitados', 'Toda a equipe no mesmo funil de vendas', 'Funil com usuários ilimitados'],
+      ['Leads no WhatsApp', 'Origem e distribuição em tempo real', 'Distribuição de leads via WhatsApp'],
+      ['Vendas', 'Catálogo de produtos, propostas e tarefas', 'Produtos, propostas e tarefas'],
+      ['Automações', 'E-mails automáticos e integrações comerciais', 'E-mails automáticos e integrações'],
+      ['Painel de vendas', 'Resultados por canal e por vendedor', 'Painel de vendas e origem dos leads']
     ]
   };
-  const lista = itens => itens.map(([nome,titulo,descricao],i) =>
-    `<li><span>${icone(nome)}</span><div><strong>${titulo}</strong><p>${descricao}</p></div><div class="bq-short">${resumoMovel[itens===servicos ? "plano" : escolha.produto][i]}</div></li>`).join('');
+  const servicos = [
+    ['Pedidos ilimitados de melhorias', 'Novas funções e integrações por prioridade', 'Novas funções e integrações'],
+    ['Suporte 24h', 'Treinamento e reuniões ilimitadas', 'Suporte 24h e treinamento'],
+    ['Hospedagem e segurança', 'Site, sistema, migração, backups e atualizações', 'Hospedagem, backups e segurança'],
+    ['Automações e IA', 'Agentes de IA, pixels e eventos de conversão', 'Automações, IA e rastreamento'],
+    ['Consultoria tecnológica', 'Redução de custos, documentação e relatórios', 'Consultoria e relatórios mensais']
+  ];
 
   function montarCotacao(el, { calcular, periodo, produtos }) {
     const $ = selector => el.querySelector(selector);
     const quote = $('.bz-quote');
-    const texto = (id,v) => { $('#bq-'+id).textContent = v; };
-    const produto = key => `<button type="button" data-product="${key}">
-      ${icone(key)}<strong>${produtos[key].nome}</strong>
-      </button>`;
+    const texto = (id, valor) => { $('#bq-' + id).textContent = valor; };
+    const prazos = [1, 2, 3, 5];
+    const planos = [0, 6, 12];
     quote.innerHTML = `
-      <div class="bq-main">
-        <div class="bq-kicker"><img src="/assets/bazhi-simbolo.png" width="28" height="25" alt="Bazhi">
-          Cotação Online <span id="bq-step"></span></div>
-        <h2 id="bq-title" tabindex="-1"></h2>
-        <div class="bq-first">
-          <div class="bq-products" role="group" aria-label="Sistema">
-            ${produto('crm')}${produto('empresa')}
-          </div>
-          <h3>O que seu sistema inclui</h3>
-          <ul class="bq-list" id="bq-features"></ul>
+      <section class="bq-first">
+        <h2 class="bq-sr" id="bq-title" tabindex="-1">Escolha seu sistema</h2>
+        <div class="bq-products" role="group" aria-label="Escolha seu sistema">
+          ${Object.entries(produtos).map(([key, item]) =>
+            `<button type="button" data-product="${key}">${item.nome}</button>`).join('')}
         </div>
-        <div class="bq-second" hidden>
+        <div class="bq-estimate">
+          <div class="bq-result" aria-live="polite" aria-atomic="true">
+            <p id="bq-period"></p>
+            <strong id="bq-saving"></strong>
+            <p>Retorno em <b id="bq-payback"></b></p>
+          </div>
+          <div class="bq-chart" role="group" aria-label="Escolha por quantos anos quer comparar a economia">
+            ${prazos.map(n=>`<button type="button" data-years="${n}">
+              <span class="bq-column" aria-hidden="true"><i></i></span>
+              <span>${periodo(n)}</span></button>`).join('')}
+          </div>
+          <p class="bq-note">Cálculo com implementação avulsa,<br>sem hospedagem ou manutenção.</p>
+        </div>
+        <div id="bq-features">
+          <div class="bq-columns"><span>Incluído no sistema</span><span id="bq-reference">Referência mensal</span></div>
+          <div id="bq-prices"></div>
+        </div>
+      </section>
+      <section class="bq-second" hidden>
+        <div class="bq-options">
+          <h2 tabindex="-1" id="bq-title-plan">Implementação</h2>
           <p id="bq-product"></p>
-          <div class="bq-plan-head"><span>Modalidade</span><span>Implementação</span></div>
-          <div class="bq-plans" role="group" aria-label="Condição de implementação">
-            ${[0,6,12].map(n=>`<button type="button" data-term="${n}">
-              <span><strong>${n ? 'Evolução por '+n+' meses' : 'Somente implementação'}</strong><small></small></span>
-              <b></b></button>`).join('')}
+          <div class="bq-plans" role="group" aria-label="Escolha o plano de implementação">
+            ${planos.map(n=>`<button type="button" data-term="${n}">
+              <span class="bq-radio" aria-hidden="true"></span>
+              <span>${n ? 'Evolução por '+n+' meses' : 'Sem plano'}<small></small></span>
+              <span class="bq-cost"><span class="bq-sr">Implementação </span><b></b></span>
+            </button>`).join('')}
           </div>
-          <div class="bq-amount" aria-live="polite">
-            <span>Implementação</span><strong id="bq-implementation"></strong>
-            <p id="bq-subscription"></p>
-          </div>
-          <p class="bq-note">Licença permanente. O sistema continua seu mesmo após o fim do plano.</p>
+          <p id="bq-subscription" aria-live="polite"></p>
         </div>
-      </div>
-      <div class="bq-panel">
-        <div class="bq-tools">
-          <div class="bq-summary">
-            <div class="bq-hero" aria-live="polite">
-              <div><span id="bq-period"></span><strong id="bq-saving"></strong></div>
-              <div class="bq-clock"><span>Retorno em</span><strong id="bq-payback"></strong></div>
-            </div>
-          <div class="bq-periods" role="group" aria-label="Período da economia">
-            ${[1,2,3,5].map(n=>`<button type="button" data-years="${n}">${periodo(n)}</button>`).join('')}
-          </div>
-
-            <div class="bq-track" id="bq-graph"></div>
-            <div class="bq-axis"><span>Início</span><b id="bq-milestone"></b><span>12 meses</span></div>
-            <p class="bq-note">Já descontamos a implementação avulsa. Simulação sem infraestrutura ou manutenção adicional.</p>
-          </div>
-          <div class="bq-pricing">
-            <h3>Onde você economiza</h3>
-            <div id="bq-prices"></div>
-            <div class="bq-month"><span>Assinaturas de referência</span><b id="bq-month"></b></div>
-            <p id="bq-rent"></p>
-          </div>
-          <div class="bq-promo">Implementação com plano de evolução<br><b>6 meses · −50%</b> <b>12 meses · Grátis</b></div>
+        <div class="bq-included">
+          <h3>O plano de evolução inclui</h3>
+          <ul>${servicos.map(([label,info,resumo])=>`<li><span class="bq-full"><b>${label}</b><small>${info}</small></span><span class="bq-short">${resumo}</span></li>`).join('')}</ul>
         </div>
-        <div class="bq-support" hidden>
-          <h3>O que o plano inclui</h3>
-          <p>Uma equipe de tecnologia para acompanhar sua empresa durante o contrato.</p>
-          <ul id="bq-terms" class="bq-list">${lista(servicos)}</ul>
-          <p class="bq-note">Escopo, prazos e limites de atendimento são definidos na proposta.</p>
-        </div>
-        <div class="bq-actions">
-          <button type="button" class="bq-previous" hidden>← Voltar</button>
-          <button type="button" class="bz-diag-action bq-advance"><span></span>${seta}</button>
-          <button type="button" class="bz-diag-action bq-next" hidden>Ir para contato ${seta}</button>
-        </div>
+      </section>
+      <div class="bq-actions">
+        <p class="bq-promo">Implementação com o plano de evolução<br>
+          <b>50% de desconto</b> com 6 meses ou <b>grátis</b> com 12.</p>
+        <button type="button" class="bz-diag-action bq-advance">Ver implementação ${seta}</button>
+        <button type="button" class="bq-previous" hidden>Voltar</button>
+        <button type="button" class="bz-diag-action bq-next" hidden>Continuar ${seta}</button>
       </div>`;
-    let etapa = 1;
+
     function trocar(n) {
-      etapa = n;
       el.dataset.etapa = String(n);
-      texto('step','Etapa '+n+' de 3');
-      texto('title', n===1 ? 'Escolha seu sistema' : 'Escolha a implementação');
-      $('.bq-first').hidden = n !== 1;
-      $('.bq-second').hidden = n !== 2;
-      $('.bq-tools').hidden = n !== 1;
-      $('.bq-support').hidden = n !== 2;
-      $('.bq-advance').hidden = n !== 1;
-      $('.bq-next').hidden = n !== 2;
-      $('.bq-advance span').textContent = 'Ver implementação e planos';
-      $('.bq-previous').hidden = n === 1;
+      texto('step',n+' de 3');
+      $('.bq-first').hidden = $('.bq-promo').hidden = $('.bq-advance').hidden = n !== 1;
+      $('.bq-second').hidden = $('.bq-previous').hidden = $('.bq-next').hidden = n !== 2;
+      const titulo = n === 1 ? $('#bq-title') : $('#bq-title-plan');
+      el.setAttribute('aria-labelledby',titulo.id);
       el.scrollTop = 0;
-      if (el.open) $('#bq-title').focus({preventScroll:true});
+      if (el.open) titulo.focus({preventScroll:true});
     }
-    let anterior;
+
     function desenhar() {
-      const { produto, meses, anos } = escolha;
-      const {item,mensal,implementacao} = calcular(escolha);
-      const {economia,retorno} = calcular({...escolha,meses:0});
+      const {produto, meses, anos} = escolha;
+      const {item, mensal, implementacao} = calcular(escolha);
+      // A primeira etapa sempre simula a compra avulsa, inclusive ao voltar dos planos.
+      const avulsa = n => calcular({...escolha, anos:n, meses:0});
+      const {economia, retorno} = avulsa(anos);
       for (const [attr, value] of [['product',produto],['term',meses],['years',anos]]) {
         for (const btn of quote.querySelectorAll('[data-'+attr+']')) {
-          btn.setAttribute('aria-pressed', String(btn.dataset[attr] === String(value)));
+          btn.setAttribute('aria-pressed',String(btn.dataset[attr] === String(value)));
         }
       }
-      if (anterior !== produto) {
-        anterior = produto;
-        $('#bq-features').innerHTML = lista(recursos[produto]);
-        texto('product',item.nome+' · Suporte e melhorias opcionais.');
-        for (const btn of quote.querySelectorAll('[data-term]')) {
-          const n = Number(btn.dataset.term);
-          const valor = calcular({...escolha, meses:n}).implementacao;
-          btn.querySelector('small').textContent = n ? compacto(item.mensal)+'/mês · '+(valor ? '50% na implementação' : 'Implementação grátis') : 'Pagamento único';
-          btn.querySelector('b').textContent = n ? compacto(valor) : compacto(item.preco);
-        }
-        $('#bq-prices').innerHTML = item.itens.map(([nome,valor],i)=>`<div><span>${nome}</span><span class="bq-short">${["CRM","E-mail","Automação","RH","Financeiro"][i]}</span><b>${compacto(valor)}</b></div>`).join('');
-        texto('month',compacto(mensal)+'/mês');
-      }
-      const servico = meses ? compacto(item.mensal)+'/mês por '+meses+' meses' : 'Sem plano';
-      texto('implementation',compacto(implementacao));
-      texto('subscription',meses ? 'Plano de evolução · '+servico : 'Sem mensalidade de evolução');
-      texto('period','Economia em '+periodo(anos));
+      const empresa = produto === 'empresa';
+      $('#bq-reference').hidden = !empresa;
+      $('#bq-prices').innerHTML = recursos[produto].map(([nome,info,resumo = nome],i) =>
+        `<div class="bq-row"><div><span class="bq-full">${nome}<small>${info}</small></span><span class="bq-short">${resumo}</span></div>
+         ${empresa ? `<span>${compacto(item.itens[i][1])}</span>` : ''}</div>`
+      ).join('') + `<div class="bq-total"><span>${empresa ? 'Total em assinaturas' : 'CRM por assinatura'}</span>
+        <b>${compacto(mensal)}/mês</b></div>`;
+      texto('period','Economia estimada em '+periodo(anos));
       texto('saving',compacto(economia));
-      texto('rent', 'Em '+periodo(anos)+', as assinaturas somariam '+compacto(mensal*anos*12)+'.');
       texto('payback',retorno+' meses');
-      texto('milestone','Retorno no '+retorno+'º mês');
-      const graph = $('#bq-graph');
-      graph.innerHTML = Array.from({length:12},(_,i)=>'<i class="'+(i+1===retorno?'hit':i+1>retorno?'profit':'')+'"></i>').join('');
-      texto('selection',item.nome+' · Implementação '+compacto(implementacao)+' · '+servico);
+      for (const n of prazos) {
+        const btn = $(`[data-years="${n}"]`);
+        const valor = avulsa(n).economia;
+        btn.querySelector('i').style.height = valor / avulsa(5).economia * 100 + '%';
+        btn.setAttribute('aria-label',periodo(n)+' de economia estimada, '+compacto(valor));
+      }
+      texto('product',item.nome+' com licença permanente');
+      $('#bq-implementation')?.removeAttribute('id');
+      for (const n of planos) {
+        const btn = $(`[data-term="${n}"]`);
+        const valor = btn.querySelector('b');
+        valor.textContent = compacto(calcular({...escolha, meses:n}).implementacao);
+        if (n === meses) valor.id = 'bq-implementation';
+        btn.querySelector('small').textContent = n ? compacto(item.mensal)+'/mês' : 'Pagamento único';
+      }
+      texto('subscription', meses ? (meses === 12 ? 'Implementação grátis.' : 'Implementação com 50% de desconto.')+
+        ' O sistema é seu mesmo depois do plano.' :
+        'Inclui código-fonte, acessos e documentação. Suporte e hospedagem à parte.');
+      texto('selection',item.nome+' · '+(meses ? 'Evolução por '+meses+' meses' : 'Sem plano')+
+        ' · Implementação '+compacto(implementacao)+(meses ? ' + '+compacto(item.mensal)+'/mês' : ''));
     }
+
     quote.addEventListener('click', event => {
       const btn = event.target.closest('button');
       if (!btn) return;
-      if (btn.classList.contains('bq-advance')) return trocar(etapa+1);
-      if (btn.classList.contains('bq-previous')) return trocar(etapa-1);
+      if (btn.classList.contains('bq-advance')) return trocar(2);
+      if (btn.classList.contains('bq-previous')) return trocar(1);
       if (btn.classList.contains('bq-next')) return mostrarEtapa(el,false);
       if (btn.dataset.product) escolha.produto = btn.dataset.product;
       if (btn.dataset.term) escolha.meses = Number(btn.dataset.term);
@@ -209,17 +164,21 @@
       desenhar();
     });
     $('.bq-back').addEventListener('click', () => mostrarEtapa(el,true));
+    el.addEventListener('close', () => { if (completed && !el.open) trocar(1); });
     desenhar();
-    el.addEventListener('close', () => { if (completed) trocar(1); });
     trocar(1);
   }
+
   function mostrarEtapa(el, cotar) {
     el.classList.toggle('bq-open', cotar);
     el.querySelector('.bz-quote').hidden = !cotar;
     el.querySelector('.bz-diag-entry').hidden = cotar;
-    el.setAttribute('aria-labelledby', cotar ? 'bq-title' : 'bz-diag-title');
+    const etapa = cotar ? Number(el.dataset.etapa) : 3;
+    const titulo = el.querySelector(['','#bq-title','#bq-title-plan','#bz-diag-title'][etapa]);
+    el.querySelector('#bq-step').textContent = etapa+' de 3';
+    el.setAttribute('aria-labelledby',titulo.id);
     el.scrollTop = 0;
-    if (el.open) el.querySelector(cotar ? '#bq-title' : '#bz-diag-title').focus({ preventScroll: true });
+    if (el.open) titulo.focus({ preventScroll: true });
   }
 
   function createDialog(modelo) {
@@ -228,16 +187,18 @@
     element.setAttribute('aria-labelledby', 'bz-diag-title');
     element.innerHTML = `
       <div class="bz-diag-card">
-        <div class="bq-close-wrap"><button type="button" class="bz-diag-close" aria-label="Fechar janela">
+        <div class="bq-head">
+          <img src="/assets/bazhi-simbolo.png" alt="Bazhi" width="26" height="24">
+          <span>Cotação online</span>
+          <span id="bq-step"></span>
+          <button type="button" class="bz-diag-close" aria-label="Fechar janela">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg>
         </button></div>
         <div class="bz-quote" hidden></div>
         <section class="bz-diag-entry">
-          <div class="bz-diag-stripe" aria-hidden="true"><i></i><i></i><i></i></div>
-          <button type="button" class="bq-back">← Editar cotação · Etapa 3 de 3</button>
-          <h2 id="bz-diag-title" tabindex="-1">Vamos conversar?</h2>
+          <h2 id="bz-diag-title" tabindex="-1">Seu contato</h2>
           <p id="bq-selection"></p>
-          <p>Deixe seu contato para receber uma proposta personalizada.</p>
+
           <form class="bz-diag-form">
             <div class="bz-diag-pair">
               <label for="bz-diag-nome">Nome
@@ -263,10 +224,10 @@
               </select>
             </label>
             <div class="bz-diag-error" role="alert" hidden></div>
-            <button type="submit" class="bz-diag-action">
-              <span>Solicitar diagnóstico gratuito</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
-            </button>
+            <div class="bq-actions">
+              <button type="button" class="bq-back">Voltar</button>
+              <button type="submit" class="bz-diag-action"><span>Solicitar diagnóstico gratuito</span>${seta}</button>
+            </div>
           </form>
         </section>
         <section class="bz-diag-success" hidden>
@@ -362,6 +323,7 @@
       }
       form.reset();
       dialog.querySelector('.bz-diag-entry').hidden = true;
+      dialog.querySelector('#bq-step').textContent = '';
       dialog.querySelector('.bz-diag-success').hidden = false;
       dialog.setAttribute('aria-labelledby', 'bz-diag-success-title');
       if (dialog.open) dialog.querySelector('#bz-diag-success-title').focus();
@@ -426,7 +388,7 @@
     cancelAutomaticPrompt();
     mostrarEtapa(dialog, !!modelo && !pending);
     dialog.showModal();
-    dialog.querySelector(dialog.classList.contains('bq-open') ? '#bq-title' : '#bz-diag-title').focus({ preventScroll:true });
+    document.getElementById(dialog.getAttribute('aria-labelledby')).focus({ preventScroll:true });
   }
 
   document.addEventListener('click', event => {
