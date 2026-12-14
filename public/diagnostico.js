@@ -1,5 +1,6 @@
 (() => {
   let dialog;
+  let iniciarCotacao;
   let trigger;
   let pending = false;
   let completed = false;
@@ -10,27 +11,32 @@
     if (label.textContent.trim() === 'Diagnóstico de Redução de Custo') label.textContent = 'Cotação Online';
   }
   const calculadora = import('/cotacao.mjs').catch(() => null);
-  const escolha = { produto: 'empresa', meses: 0, anos: 5, infraCentavos: 0 };
+  const escolha = { produto: 'crm', meses: 0 };
   const seta = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>';
   const compacto = centavos => (centavos / 100).toLocaleString('pt-BR', {
     style: 'currency', currency: 'BRL', maximumFractionDigits: 0, minimumFractionDigits: 0
   });
 
-  // Cada linha do empresarial acompanha a mesma ferramenta da tabela de referência.
   const recursos = {
-    empresa: [
-      ['CRM completo', 'Funil, WhatsApp e usuários ilimitados', 'CRM e WhatsApp'],
-      ['E-mail marketing', 'Campanhas, prospecção e envios automáticos'],
-      ['Automação de processos', 'Vendas, operação e cobrança integradas', 'Automações'],
-      ['Gestão de RH', 'Equipe e departamentos em um só lugar'],
-      ['Financeiro', 'Contas a pagar, a receber e indicadores']
-    ],
     crm: [
-      ['Usuários ilimitados', 'Toda a equipe no mesmo funil de vendas', 'Funil com usuários ilimitados'],
-      ['Leads no WhatsApp', 'Origem e distribuição em tempo real', 'Distribuição de leads via WhatsApp'],
-      ['Vendas', 'Catálogo de produtos, propostas e tarefas', 'Produtos, propostas e tarefas'],
-      ['Automações', 'E-mails automáticos e integrações comerciais', 'E-mails automáticos e integrações'],
-      ['Painel de vendas', 'Resultados por canal e por vendedor', 'Painel de vendas e origem dos leads']
+      'Usuários ilimitados e funil de vendas',
+      'Contatos e histórico de negociações',
+      'Distribuição de leads via WhatsApp em tempo real',
+      'Rastreamento da origem dos leads',
+      'Propostas, produtos e tarefas',
+      'Automações e disparos de e-mail',
+      'Integrações e painéis de vendas',
+      'Funções personalizadas conforme o projeto'
+    ],
+    empresa: [
+      'E-mail marketing',
+      'Inbound e outbound marketing',
+      'Automação de processos internos',
+      'Gestão de pessoas e RH',
+      'Gestão financeira',
+      'Gestão integrada dos departamentos',
+      'Indicadores de toda a empresa',
+      'Integrações entre os módulos'
     ]
   };
   const servicos = [
@@ -41,12 +47,27 @@
     ['Consultoria tecnológica', 'Redução de custos, documentação e relatórios', 'Consultoria e relatórios mensais']
   ];
 
-  function montarCotacao(el, { calcular, periodo, produtos }) {
+  const dinheiro = centavos => centavos % 100 === 0 ? compacto(centavos) :
+    (centavos / 100).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+
+  function lerReais(valor) {
+    const s = valor.trim().replace(/^R\$\s*/i, '');
+    if (!s) return 0;
+    // Aceita 1.200,50, 1200,50 e 1200.50, sem arredondar entradas inválidas.
+    if (!/^(?:\d{1,6}(?:[.,]\d{0,2})?|\d{1,3}\.\d{3}(?:,\d{0,2})?|[.,]\d{1,2})$/.test(s)) return null;
+    const numero = s.replace(/\.(?=\d{3}(?:,|$))/, '').replace(',', '.');
+    return Math.round(Number(numero) * 100);
+  }
+
+  function montarCotacao(el, { oferta, simular, periodo, produtos }) {
     const $ = selector => el.querySelector(selector);
     const quote = $('.bz-quote');
     const texto = (id, valor) => { $('#bq-' + id).textContent = valor; };
-    const prazos = [1, 2, 3, 5];
     const planos = [0, 6, 12];
+    // As despesas informadas ficam apenas nesta simulação no navegador.
+    let anos = 1;
+    const gastos = {};
+    const exemplos = () => [...produtos[escolha.produto].itens.map(([,c])=> String(c/100)), ''];
     quote.innerHTML = `
       <section class="bq-first">
         <h2 class="bq-sr" id="bq-title" tabindex="-1">Escolha seu sistema</h2>
@@ -54,22 +75,54 @@
           ${Object.entries(produtos).map(([key, item]) =>
             `<button type="button" data-product="${key}">${item.nome}</button>`).join('')}
         </div>
-        <div class="bq-estimate">
-          <div class="bq-result" aria-live="polite" aria-atomic="true">
-            <p id="bq-period"></p>
-            <strong id="bq-saving"></strong>
-            <p>Retorno em <b id="bq-payback"></b></p>
-          </div>
-          <div class="bq-chart" role="group" aria-label="Escolha por quantos anos quer comparar a economia">
-            ${prazos.map(n=>`<button type="button" data-years="${n}">
-              <span class="bq-column" aria-hidden="true"><i></i></span>
-              <span>${periodo(n)}</span></button>`).join('')}
-          </div>
-          <p class="bq-note">Cálculo com implementação avulsa,<br>sem hospedagem ou manutenção.</p>
+        <div class="bq-offer" aria-live="polite" aria-atomic="true">
+          <p>Implementação avulsa</p>
+          <strong id="bq-price"></strong>
+          <p>Pagamento único, sem mensalidade de licença.</p>
         </div>
         <div id="bq-features">
-          <div class="bq-columns"><span>Incluído no sistema</span><span id="bq-reference">Referência mensal</span></div>
-          <div id="bq-prices"></div>
+          <h3 id="bq-features-title"></h3>
+          <ul></ul>
+        </div>
+        <button type="button" class="bq-simulate">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" aria-hidden="true">
+            <rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 17h.2m3.8 0h.2m3.8 0h.2"/>
+          </svg>
+          Ver quanto posso economizar
+        </button>
+        <button type="button" class="bz-diag-action bq-advance">Ver opções de implementação ${seta}</button>
+      </section>
+      <section class="bq-calc cs-mask" hidden>
+        <div class="bq-expenses">
+          <div class="bq-calc-head">
+            <h2 id="bq-calc-title" tabindex="-1">Gastos mensais</h2>
+            <button class="bq-reset" type="button">Restaurar exemplo</button>
+          </div>
+          <p class="bq-guide">Edite os valores das assinaturas que o sistema pode substituir.</p>
+          <div class="bq-inputs"></div>
+          <div class="bq-total"><span>Gasto anual</span><b id="bq-annual"></b></div>
+          <p id="bq-invalid" role="alert" hidden>Use um valor de R$ 0 a R$ 999.999,99 por campo.</p>
+        </div>
+        <div class="bq-summary">
+          <div class="bq-years" role="group" aria-label="Período de comparação">
+            ${[1,2,3,4,5].map(n=>`<button type="button" data-years="${n}">${periodo(n)}</button>`).join('')}
+          </div>
+          <div class="bq-results" aria-live="polite" aria-atomic="true">
+            <div class="bq-amount"><span id="bq-period"></span><b id="bq-rent"></b></div>
+            <div class="bq-track" aria-hidden="true"><i id="bq-rent-bar"></i></div>
+            <div class="bq-amount"><span id="bq-setup-label"></span><b id="bq-setup"></b></div>
+            <div class="bq-track" aria-hidden="true"><i id="bq-setup-bar"></i></div>
+            <div class="bq-balance">
+              <p id="bq-saving-label"></p>
+              <strong id="bq-saving"></strong>
+              <p id="bq-payback"></p>
+            </div>
+          </div>
+          <p class="bq-note">Cálculo sem plano de evolução, hospedagem ou manutenção.</p>
+        </div>
+        <div class="bq-actions">
+          <button type="button" class="bq-return">Voltar</button>
+          <button type="button" class="bz-diag-action bq-continue">Ver implementação ${seta}</button>
         </div>
       </section>
       <section class="bq-second" hidden>
@@ -89,59 +142,86 @@
           <h3>O plano de evolução inclui</h3>
           <ul>${servicos.map(([label,info,resumo])=>`<li><span class="bq-full"><b>${label}</b><small>${info}</small></span><span class="bq-short">${resumo}</span></li>`).join('')}</ul>
         </div>
-      </section>
-      <div class="bq-actions">
-        <p class="bq-promo">Implementação com o plano de evolução<br>
-          <b>50% de desconto</b> com 6 meses ou <b>grátis</b> com 12.</p>
-        <button type="button" class="bz-diag-action bq-advance">Ver implementação ${seta}</button>
-        <button type="button" class="bq-previous" hidden>Voltar</button>
-        <button type="button" class="bz-diag-action bq-next" hidden>Continuar ${seta}</button>
-      </div>`;
+        <div class="bq-actions">
+          <button type="button" class="bq-previous">Voltar</button>
+          <button type="button" class="bz-diag-action bq-next">Continuar ${seta}</button>
+        </div>
+      </section>`;
 
     function trocar(n) {
       el.dataset.etapa = String(n);
-      texto('step',n+' de 3');
-      $('.bq-first').hidden = $('.bq-promo').hidden = $('.bq-advance').hidden = n !== 1;
-      $('.bq-second').hidden = $('.bq-previous').hidden = $('.bq-next').hidden = n !== 2;
-      const titulo = n === 1 ? $('#bq-title') : $('#bq-title-plan');
+      texto('step', n === 0 ? (escolha.produto === 'crm' ? 'CRM próprio' : 'Empresarial') : n+' de 3');
+      $('.bq-first').hidden = n !== 1;
+      $('.bq-calc').hidden = n !== 0;
+      $('.bq-second').hidden = n !== 2;
+      const titulo = $(['#bq-calc-title', '#bq-title', '#bq-title-plan'][n]);
       el.setAttribute('aria-labelledby',titulo.id);
       el.scrollTop = 0;
       if (el.open) titulo.focus({preventScroll:true});
     }
 
+    function comparar() {
+      const campos = [...quote.querySelectorAll('[data-expense]')];
+      const valores = campos.map(input => {
+        const valor = lerReais(input.value);
+        input.setAttribute('aria-invalid', String(valor === null));
+        return valor;
+      });
+      for (const btn of quote.querySelectorAll('[data-years]')) {
+        btn.setAttribute('aria-pressed',String(Number(btn.dataset.years) === anos));
+      }
+      const resultado = simular(escolha.produto, anos, valores);
+      $('#bq-invalid').hidden = !!resultado;
+      $('.bq-results').hidden = !resultado;
+      texto('annual',resultado ? dinheiro(resultado.anual) : '—');
+      if (!resultado) return;
+      const { assinaturas, economia, retorno } = resultado;
+      const preco = produtos[escolha.produto].preco;
+      const max = Math.max(assinaturas, preco);
+      texto('period','Assinaturas em '+periodo(anos));
+      texto('rent',dinheiro(assinaturas));
+      texto('setup-label',escolha.produto === 'crm' ? 'CRM próprio' : 'Sistema empresarial');
+      texto('setup',dinheiro(preco));
+      $('#bq-rent-bar').style.width = assinaturas / max * 100 + '%';
+      $('#bq-setup-bar').style.width = preco / max * 100 + '%';
+      $('.bq-balance').classList.toggle('bq-deficit', economia < 0);
+      texto('saving-label',economia < 0 ? 'Custo adicional em '+periodo(anos) :
+        economia === 0 ? 'Custos iguais em '+periodo(anos) : 'Economia estimada em '+periodo(anos));
+      texto('saving',dinheiro(Math.abs(economia)));
+      texto('payback',retorno ? 'Retorno estimado em '+retorno.toLocaleString('pt-BR')+(retorno === 1 ? ' mês' : ' meses') :
+        'Sem gastos para compensar o investimento.');
+    }
+
+    function montarGastos() {
+      const { produto } = escolha;
+      const campos = [...produtos[produto].itens.map(([nome])=>nome.split(' · ')[0].replace('Automação de processos','Automação')), 'Outras assinaturas'];
+      const valores = gastos[produto] ??= exemplos();
+      $('.bq-inputs').innerHTML = campos.map((nome, i) =>
+        `<label><span>${nome}</span><span class="bq-currency">R$
+          <input type="text" data-expense="${i}" inputmode="decimal" autocomplete="off" maxlength="16"
+            aria-describedby="bq-invalid" placeholder="0,00" class="cs-mask"></span></label>`
+      ).join('');
+      for (const input of quote.querySelectorAll('[data-expense]')) input.value = valores[input.dataset.expense];
+      comparar();
+    }
+
     function desenhar() {
-      const {produto, meses, anos} = escolha;
-      const {item, mensal, implementacao} = calcular(escolha);
-      // A primeira etapa sempre simula a compra avulsa, inclusive ao voltar dos planos.
-      const avulsa = n => calcular({...escolha, anos:n, meses:0});
-      const {economia, retorno} = avulsa(anos);
-      for (const [attr, value] of [['product',produto],['term',meses],['years',anos]]) {
-        for (const btn of quote.querySelectorAll('[data-'+attr+']')) {
-          btn.setAttribute('aria-pressed',String(btn.dataset[attr] === String(value)));
-        }
+      const { produto, meses } = escolha;
+      const item = produtos[produto];
+      const custo = n => oferta(produto, n).implementacao;
+      for (const btn of quote.querySelectorAll('[data-product]')) {
+        btn.setAttribute('aria-pressed',String(btn.dataset.product === produto));
       }
-      const empresa = produto === 'empresa';
-      $('#bq-reference').hidden = !empresa;
-      $('#bq-prices').innerHTML = recursos[produto].map(([nome,info,resumo = nome],i) =>
-        `<div class="bq-row"><div><span class="bq-full">${nome}<small>${info}</small></span><span class="bq-short">${resumo}</span></div>
-         ${empresa ? `<span>${compacto(item.itens[i][1])}</span>` : ''}</div>`
-      ).join('') + `<div class="bq-total"><span>${empresa ? 'Total em assinaturas' : 'CRM por assinatura'}</span>
-        <b>${compacto(mensal)}/mês</b></div>`;
-      texto('period','Economia estimada em '+periodo(anos));
-      texto('saving',compacto(economia));
-      texto('payback',retorno+' meses');
-      for (const n of prazos) {
-        const btn = $(`[data-years="${n}"]`);
-        const valor = avulsa(n).economia;
-        btn.querySelector('i').style.height = valor / avulsa(5).economia * 100 + '%';
-        btn.setAttribute('aria-label',periodo(n)+' de economia estimada, '+compacto(valor));
-      }
+      texto('price',compacto(item.preco));
+      texto('features-title',produto === 'crm' ? 'O que o CRM inclui' : 'Tudo do CRM, mais');
+      $('#bq-features ul').innerHTML = recursos[produto].map(nome => `<li>${nome}</li>`).join('');
       texto('product',item.nome+' com licença permanente');
       $('#bq-implementation')?.removeAttribute('id');
       for (const n of planos) {
         const btn = $(`[data-term="${n}"]`);
+        btn.setAttribute('aria-pressed',String(meses === n));
         const valor = btn.querySelector('b');
-        valor.textContent = compacto(calcular({...escolha, meses:n}).implementacao);
+        valor.textContent = compacto(custo(n));
         if (n === meses) valor.id = 'bq-implementation';
         btn.querySelector('small').textContent = n ? compacto(item.mensal)+'/mês' : 'Pagamento único';
       }
@@ -149,24 +229,61 @@
         ' O sistema é seu mesmo depois do plano.' :
         'Inclui código-fonte, acessos e documentação. Suporte e hospedagem à parte.');
       texto('selection',item.nome+' · '+(meses ? 'Evolução por '+meses+' meses' : 'Sem plano')+
-        ' · Implementação '+compacto(implementacao)+(meses ? ' + '+compacto(item.mensal)+'/mês' : ''));
+        ' · Implementação '+compacto(custo(meses))+(meses ? ' + '+compacto(item.mensal)+'/mês' : ''));
     }
 
+    quote.addEventListener('input', event => {
+      const input = event.target;
+      if (!input.matches('[data-expense]')) return;
+      gastos[escolha.produto][input.dataset.expense] = input.value;
+      comparar();
+    });
+    quote.addEventListener('focusin', event => {
+      if (event.target.matches('[data-expense]')) event.target.select();
+    });
     quote.addEventListener('click', event => {
       const btn = event.target.closest('button');
       if (!btn) return;
-      if (btn.classList.contains('bq-advance')) return trocar(2);
-      if (btn.classList.contains('bq-previous')) return trocar(1);
-      if (btn.classList.contains('bq-next')) return mostrarEtapa(el,false);
-      if (btn.dataset.product) escolha.produto = btn.dataset.product;
+      if (btn.matches('.bq-simulate')) {
+        montarGastos();
+        return trocar(0);
+      }
+      if (btn.matches('.bq-reset')) {
+        gastos[escolha.produto] = exemplos();
+        anos = 1;
+        return montarGastos();
+      }
+      if (btn.dataset.years) {
+        anos = Number(btn.dataset.years);
+        return comparar();
+      }
+      if (btn.matches('.bq-advance, .bq-continue')) return trocar(2);
+      if (btn.matches('.bq-return, .bq-previous')) return trocar(1);
+      if (btn.matches('.bq-next')) return mostrarEtapa(el,false);
+      if (btn.dataset.product && btn.dataset.product !== escolha.produto) {
+        escolha.produto = btn.dataset.product;
+        escolha.meses = 0;
+        anos = 1;
+      }
       if (btn.dataset.term) escolha.meses = Number(btn.dataset.term);
-      if (btn.dataset.years) escolha.anos = Number(btn.dataset.years);
       desenhar();
     });
     $('.bq-back').addEventListener('click', () => mostrarEtapa(el,true));
-    el.addEventListener('close', () => { if (completed && !el.open) trocar(1); });
-    desenhar();
-    trocar(1);
+    function limparGastos() {
+      delete gastos.crm;
+      delete gastos.empresa;
+      $('.bq-inputs').replaceChildren();
+      anos = 1;
+    }
+    el.addEventListener('close', () => { if (!el.open) limparGastos(); });
+    // O histórico pode reabrir o diálogo antes de o evento close anterior chegar.
+    return () => {
+      limparGastos();
+      escolha.produto = 'crm';
+      escolha.meses = 0;
+      desenhar();
+      trocar(1);
+    };
   }
 
   function mostrarEtapa(el, cotar) {
@@ -239,7 +356,7 @@
           <button type="button" class="bz-diag-action bz-diag-done">Concluir</button>
         </section>
       </div>`;
-    if (modelo) montarCotacao(element,modelo);
+    if (modelo) iniciarCotacao = montarCotacao(element,modelo);
     else {
       element.querySelector('.bq-back').hidden = true;
       element.querySelector('#bq-selection').hidden = true;
@@ -302,7 +419,7 @@
       const response = await fetch('/api/diagnosticos', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...fields, id: requestId, cotacao: dialog.querySelector('.bq-back').hidden ? undefined : escolha })
+        body: JSON.stringify({ ...fields, id: requestId, cotacao: dialog.querySelector('.bq-back').hidden ? undefined : {produto:escolha.produto, meses:escolha.meses} })
       });
       const result = await response.json();
       if (!response.ok || result.id !== requestId) {
@@ -386,6 +503,7 @@
       dialog.setAttribute('aria-labelledby', 'bz-diag-title');
     }
     cancelAutomaticPrompt();
+    if (!pending) iniciarCotacao?.();
     mostrarEtapa(dialog, !!modelo && !pending);
     dialog.showModal();
     document.getElementById(dialog.getAttribute('aria-labelledby')).focus({ preventScroll:true });

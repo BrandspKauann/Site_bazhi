@@ -56,26 +56,41 @@ dialog.bazhi-diagnostico.bq-open {width:min(884px,calc(100% - 44px))}
 .bazhi-diagnostico .bz-diag-close {display:grid;place-items:center;color:#4c5e59;width:40px;height:40px;border-radius:50%;margin-right:-10px}
 .bz-diag-close svg {width:21px;height:21px}
 .bz-diag-close:hover {background:#f1f5f4}
-.bz-quote :is(.bq-first,.bq-second),.bz-quote .bq-actions {
+.bz-quote :is(.bq-first,.bq-second,.bq-calc) {
   display:grid;
   grid-template-columns:1.03fr 1fr;
   column-gap:var(--gap);
   padding-inline:var(--pad);
 }
-.bq-first {grid-template-rows:max-content 1fr;align-items:stretch}
+.bz-quote .bq-first {grid-template-rows:auto 1fr auto auto;padding-bottom:var(--pad)}
+.bq-offer {text-align:center;align-self:center;padding-block:28px}
+.bq-offer p {font-weight:510;color:var(--sub)}
+#bq-price {display:block;font:750 clamp(40px,5vw,48px)/1.2 var(--display);letter-spacing:-.06em;color:#102c22;margin-block:5px}
+.bazhi-diagnostico .bq-simulate {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  justify-content:center;
+  min-height:48px;
+  font-weight:650;
+  color:#006e4a;
+  margin-bottom:9px;
+  border-radius:14px;
+}
+.bq-simulate:hover {background:#f0f8f4}
+#bq-features {grid-column:2;grid-row:1/5;padding:27px;border-radius:20px;background:#f2f8f5}
+#bq-features h3 {font-size:20px}
+#bq-features ul {list-style:none;display:grid;gap:13px;margin-top:20px}
+#bq-features li {font-size:15px;line-height:1.35;letter-spacing:-.01em;font-weight:500}
+.bq-first .bq-advance {grid-column:1}
 .bq-products {display:grid;grid-template-columns:.86fr 1.14fr;gap:3px;background:#f1f4f3;border-radius:13px;padding:4px}
 .bq-products button {color:#536460;border-radius:10px;font-size:15px;font-weight:590;min-height:43px}
 .bq-products [aria-pressed=true] {background:white;color:#0b2920;font-weight:710;box-shadow:0 1px 5px #112a241a,0 0 0 1px #152c270a}
-.bq-products button:hover {color:var(--accent)}
-#bq-features {margin-top:24px}
-.bq-columns,.bq-row,.bq-total {display:flex;align-items:center;justify-content:space-between;gap:12px}
-.bq-columns {color:var(--sub);font-size:13px;font-weight:520;padding-bottom:5px}
-.bq-row {font-weight:640;line-height:1.28;padding:10px 0;letter-spacing:-.012em}
-.bq-row>span {font-size:14px;white-space:nowrap;font-weight:550;font-variant-numeric:tabular-nums}
+@media(hover:hover){.bq-products button:hover {color:var(--accent)}}
 .bazhi-diagnostico small {display:block;margin-top:3px;color:var(--sub);font-size:13px;line-height:1.3;letter-spacing:normal;font-weight:400}
 .bq-total {border-top:1px solid var(--line);margin-top:6px;padding-top:14px;font-weight:570}
 .bq-total b {font-size:17px;letter-spacing:-.025em;font-weight:720}
-.bq-estimate,.bq-included {
+.bq-summary,.bq-included {
   background:#f2f8f5;
   border-radius:20px;
   padding:30px;
@@ -83,29 +98,40 @@ dialog.bazhi-diagnostico.bq-open {width:min(884px,calc(100% - 44px))}
   flex-direction:column;
   justify-content:center;
 }
-.bq-estimate {grid-column:2;grid-row:1/3;text-align:center;gap:28px}
-.bq-result p {font-size:16px;color:#344c43;font-weight:500}
-#bq-saving {display:block;color:#00774f;font:750 clamp(40px,5.1vw,54px)/1.16 var(--display);letter-spacing:-.065em;margin:6px 0 8px;font-variant-numeric:lining-nums}
-#bq-payback {color:#152f26;font-weight:750;font-size:1.12em}
-.bq-chart {display:flex;gap:5px}
-.bq-chart button {display:flex;flex:1;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:8px;border-radius:10px;color:#476157;font-size:14px;font-weight:550}
-.bq-column {height:94px;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid #c7dcd2}
-.bq-column i {display:block;width:66%;max-width:51px;min-height:4px;background:#bbdbcc;border-radius:6px 6px 0 0}
-.bq-chart button>span:last-child {border-radius:9px;padding:7px 0}
-.bq-chart [aria-pressed=true] i {background:#00865a}
-.bq-chart [aria-pressed=true]>span:last-child {color:white;background:#06684c;font-weight:680}
-@media(hover:hover){
-  .bq-chart button[aria-pressed=false]:hover i {background:#70b798}
-  .bq-chart button[aria-pressed=false]:hover>span:last-child {background:#e1efe9}
-}
+.bq-expenses {display:flex;flex-direction:column;justify-content:center}
+.bq-calc-head {display:flex;align-items:center;justify-content:space-between;gap:5px}
+.bq-expenses .bq-guide {margin-top:7px;color:var(--sub);text-wrap:pretty}
+.bq-inputs {display:grid;gap:9px;margin:20px 0 12px}
+.bq-inputs label,.bq-total,.bq-amount {display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px}
+.bq-inputs label {font-weight:500}
+.bq-currency {flex:0 0 134px;display:flex;align-items:center;gap:5px;padding:8px 11px;color:var(--sub);font-size:13px;border:1px solid #cfdad5;border-radius:10px;background:#fff}
+.bq-currency input {width:100%;text-align:right;background:none;color:var(--ink);border:0;padding:0;outline:none;font:500 16px/1.4 var(--body-font,sans-serif);font-variant-numeric:tabular-nums}
+.bq-currency:focus-within {outline:2px solid #00825b}
+.bq-currency:has([aria-invalid=true]) {border-color:#b42439}
+#bq-invalid {color:#b42439;font-size:13px}
+.bq-expenses .bq-reset {color:#00704a;font-size:14px;font-weight:580;min-height:36px;text-decoration:underline;text-underline-offset:4px}
+.bq-summary {padding:24px 23px;gap:24px}
+.bq-years {display:flex;gap:2px;background:#fff;border:1px solid #dae7e0;border-radius:12px;padding:3px}
+.bq-years button {flex:1;font-weight:580;white-space:nowrap;font-size:14px;min-height:38px;border-radius:9px;color:#3b5047}
+.bq-years button:hover {background:#e8f5ee}
+.bq-years button[aria-pressed=true] {color:white;background:#006e4a}
+.bq-amount {font-size:14px}
+.bq-amount b {font-variant-numeric:tabular-nums;white-space:nowrap}
+.bq-track {height:9px;background:#e1ede7;border-radius:9px;overflow:hidden;margin:7px 0 16px}
+.bq-track i {display:block;height:100%;background:#829891;border-radius:9px}
+#bq-setup-bar {background:#009765}
+.bq-balance {text-align:center;border-top:1px solid #d7e6df;margin-top:22px;padding-top:22px}
+.bq-balance p {color:#304d40;font-weight:560}
+#bq-saving {display:block;color:#006e49;font:730 32px/1.23 var(--display);letter-spacing:-.045em;margin:3px 0 6px;overflow-wrap:anywhere}
+.bq-deficit #bq-saving {color:#273932}
+.bq-summary .bq-note {font-size:13px;line-height:1.4;color:var(--sub);text-align:center;text-wrap:balance}
 @media(prefers-reduced-motion:no-preference){
-  .bq-chart i {transition:height .26s,background .18s}
-  .bazhi-diagnostico button,.bq-chart button>span {transition:background .16s,color .16s}
+  .bq-track i {transition:width .24s}
+  .bazhi-diagnostico button {transition:background .15s}
+  .bazhi-diagnostico[open] :is(.bq-calc,.bq-first,.bq-second,.bz-diag-entry,.bz-diag-success) {animation:bq-in .18s ease-out}
+  @keyframes bq-in {from {opacity:.3;transform:translateY(4px)} to {opacity:1;transform:translateY(0)}}
 }
-.bazhi-diagnostico .bq-note {font-size:13px;line-height:1.46;color:var(--sub);max-width:36ch;margin-inline:auto}
 .bazhi-diagnostico .bq-actions {align-items:center;padding-block:26px 30px}
-.bazhi-diagnostico .bq-promo {font-size:14px;color:var(--sub);line-height:1.45}
-.bq-promo b {font-weight:650;color:var(--ink)}
 .bazhi-diagnostico .bz-diag-action {
   display:flex;
   align-items:center;
@@ -122,11 +148,12 @@ dialog.bazhi-diagnostico.bq-open {width:min(884px,calc(100% - 44px))}
 }
 .bz-diag-action svg {width:20px;height:20px;flex-shrink:0}
 .bz-diag-action:hover {background:#ffda32}
-.bz-quote .bq-actions .bq-previous,.bz-diag-entry .bq-back {justify-self:start;font-weight:600;min-height:44px;color:var(--sub);padding-right:12px}
-.bq-previous,.bq-back {white-space:nowrap;flex-shrink:0}
+.bz-quote .bq-actions :is(.bq-previous,.bq-return),.bz-diag-entry .bq-back {justify-self:start;font-weight:600;min-height:44px;color:var(--sub);padding-right:12px}
+.bq-previous,.bq-return,.bq-back {white-space:nowrap;flex-shrink:0}
 .bq-short {display:none}
-.bq-previous:before,.bq-back:before {content:'';display:inline-block;width:7px;height:7px;border-bottom:1.6px solid;border-left:1.6px solid;transform:rotate(45deg);margin:0 9px 1px 3px}
-.bq-previous:hover,.bq-back:hover {color:var(--accent)}
+.bq-previous:before,.bq-return:before,.bq-back:before {content:'';display:inline-block;width:7px;height:7px;border-bottom:1.6px solid;border-left:1.6px solid;transform:rotate(45deg);margin:0 9px 1px 3px}
+.bq-previous:hover,.bq-return:hover,.bq-back:hover {color:var(--accent)}
+.bz-quote .bq-actions {display:grid;grid-column:1/-1;grid-template-columns:1.03fr 1fr;gap:var(--gap)}
 .bq-options {display:flex;flex-direction:column;justify-content:center}
 #bq-product,#bq-selection {margin:7px 0 0;color:var(--sub);font-size:15px}
 .bq-plans {margin:22px 0 18px;display:grid;gap:10px}
@@ -139,8 +166,8 @@ dialog.bazhi-diagnostico.bq-open {width:min(884px,calc(100% - 44px))}
 #bq-subscription {color:var(--sub);font-size:14px;line-height:1.5;min-height:3em}
 .bq-included h3 {font-size:20px}
 .bq-included ul {display:grid;list-style:none;margin-top:23px;gap:16px}
-.bq-included li {position:relative;padding-left:24px}
-.bq-included li:before {content:'';position:absolute;left:1px;top:6px;width:11px;height:6px;border-left:2px solid #01845b;border-bottom:2px solid #01845b;transform:rotate(-45deg)}
+:is(.bq-included,#bq-features) li {position:relative;padding-left:24px}
+:is(.bq-included,#bq-features) li:before {content:'';position:absolute;left:1px;top:6px;width:11px;height:6px;border-left:2px solid #01845b;border-bottom:2px solid #01845b;transform:rotate(-45deg)}
 .bq-included b {font-weight:650}
 .bazhi-diagnostico :is(.bz-diag-entry,.bz-diag-success){padding-inline:var(--pad)}
 .bazhi-diagnostico .bz-diag-form {display:grid;gap:16px;margin:24px 0 0}
@@ -168,16 +195,14 @@ dialog.bazhi-diagnostico.bq-open {width:min(884px,calc(100% - 44px))}
 
 @media (min-width:761px) and (max-width:900px){
   dialog.bazhi-diagnostico {--gap:22px;--pad:24px}
-  .bq-estimate,.bq-included {padding:20px}
-  .bq-row small {font-size:12px}
+  .bq-summary,.bq-included,#bq-features {padding:18px}
+  .bq-years button {font-size:13px}
+  .bq-first .bq-advance {font-size:15px}
   .bq-products button {font-size:14px}
 }
 @media (min-width:761px) and (max-height:720px){
   .bazhi-diagnostico .bq-head {padding-block:11px}
-  .bq-row {padding:7px 0}
   .bazhi-diagnostico .bq-actions {padding-block:15px 20px}
-  .bq-estimate {gap:16px}
-  #bq-features {margin-top:16px}
 }
 @media(max-width:760px){
   dialog.bazhi-diagnostico,dialog.bazhi-diagnostico.bq-open {
@@ -188,26 +213,38 @@ dialog.bazhi-diagnostico.bq-open {width:min(884px,calc(100% - 44px))}
   }
   .bazhi-diagnostico .bq-head {padding-block:12px;margin:0;font-size:16px}
   .bazhi-diagnostico .bq-head img {width:23px;height:22px}
-  .bz-quote :is(.bq-first,.bq-second),.bz-quote .bq-actions {display:flex;flex-direction:column;gap:0}
+  .bz-quote :is(.bq-first,.bq-second,.bq-calc) {display:flex;flex-direction:column;gap:0}
+  .bz-quote :is(.bq-first,.bq-second,.bq-calc) {flex:1}
+  .bz-quote .bq-first {padding-bottom:max(17px,env(safe-area-inset-bottom))}
+  .bq-first .bq-offer {padding-block:clamp(16px,3.6dvh,34px)}
+  .bq-offer p {font-size:14px}
+  #bq-price {font-size:42px;margin-block:3px}
+  #bq-features {padding:21px 17px;margin-bottom:13px}
+  #bq-features h3 {font-size:17px}
+  #bq-features ul {gap:clamp(10px,1.6dvh,16px);margin-top:15px}
+  #bq-features li {font-size:14px;padding-left:21px}
+  .bq-first .bq-simulate {margin-top:auto}
+  .bq-expenses {padding-top:3px}
+  .bq-expenses h2 {font-size:21px}
+  .bq-expenses .bq-guide {font-size:14px;margin-top:4px}
+  .bq-inputs {grid-template-columns:1fr 1fr;margin:13px 0 4px;gap:10px 14px}
+  .bq-inputs label {display:grid;gap:4px;font-size:14px}
+  .bq-currency {padding:7px 10px}
+  .bq-expenses .bq-total {margin-block:7px}
+  .bq-expenses .bq-reset {min-height:34px;font-size:13px}
+  .bq-summary {margin-top:8px;padding:16px;gap:15px}
+  .bq-years button {font-size:13px;min-height:34px}
+  .bq-summary .bq-note {font-size:12px}
+  .bq-amount {font-size:14px}
+  .bq-track {height:7px;margin:4px 0 9px}
+  .bq-balance {margin-top:14px;padding-top:13px}
+  .bq-balance p {font-size:14px}
+  #bq-saving {font-size:28px;margin:1px 0 2px}
   .bq-products {padding:3px;gap:2px}
   .bq-products button {font-size:14px;min-height:40px}
-  .bq-first .bq-estimate {background:none;padding:0;gap:10px;margin:20px 0}
-  #bq-saving {font-size:43px;margin:2px 0 3px}
-  .bq-result p {font-size:15px}
-  .bq-column {height:56px}
-  .bq-chart button {gap:3px;font-size:14px}
-  .bq-chart button>span:last-child {padding:6px 0}
-  .bq-column i {max-width:44px;width:60%;border-radius:4px 4px 0 0}
-  .bq-estimate .bq-note {font-size:12px;line-height:1.35;max-width:42ch}
-  #bq-features {margin-top:0}
-  .bq-columns {font-size:12px;padding-bottom:7px;border-bottom:1px solid var(--line)}
-  .bq-row {font-size:14px;padding:6px 0;font-weight:600}
-  .bq-row small {margin-top:1px;font-size:12px}
-  .bq-row>span {font-size:13px}
   .bq-total {margin-top:5px;padding-top:9px;font-size:14px}
   .bq-total b {font-size:15px}
   .bazhi-diagnostico .bq-actions {padding-block:14px max(17px,env(safe-area-inset-bottom))}
-  .bazhi-diagnostico .bq-promo {text-align:center;font-size:13px;margin:0 auto 12px}
   .bq-plans {margin:18px 0 12px;gap:9px}
   .bq-plans button {padding:12px}
   .bq-included {margin-top:18px;padding:18px}
@@ -217,7 +254,7 @@ dialog.bazhi-diagnostico.bq-open {width:min(884px,calc(100% - 44px))}
   .bq-included li {font-size:14px}
   #bq-subscription {font-size:13px;min-height:0}
   .bq-options h2,.bz-diag-entry h2 {font-size:23px}
-  .bz-quote .bq-actions:has(.bq-next:not([hidden])),.bz-diag-entry .bq-actions {flex-direction:row;gap:14px}
+  .bz-quote .bq-actions,.bz-diag-entry .bq-actions {display:flex;flex-direction:row;gap:14px}
   .bq-cost {font-size:16px}
   #bq-product,#bq-selection {font-size:14px;margin-top:4px}
   .bz-diag-entry .bz-diag-action {font-size:14px;gap:5px;padding-inline:9px}
@@ -236,7 +273,6 @@ dialog.bazhi-diagnostico.bq-open {width:min(884px,calc(100% - 44px))}
 @media(max-width:760px) and (max-height:819px), (max-width:379px) {
   .bq-full {display:none}
   .bq-short {display:block}
-  .bq-row {padding:8px 0;font-weight:550}
   .bq-included li {font-weight:500}
   .bq-included ul {gap:13px}
   .bq-included {padding:16px}
@@ -244,21 +280,15 @@ dialog.bazhi-diagnostico.bq-open {width:min(884px,calc(100% - 44px))}
   .bq-plans small {font-size:12px}
   .bq-cost {font-size:15px}
   .bazhi-diagnostico .bq-head {padding-block:8px}
-  .bq-first .bq-estimate {margin-block:16px}
 }
 @media(max-width:760px) and (max-height:705px), (max-width:350px) {
   .bazhi-diagnostico .bq-head {padding-block:5px}
-  .bq-first .bq-estimate {gap:6px;margin-block:12px}
-  .bq-column {height:42px}
-  #bq-saving {font-size:38px}
-  .bq-row {padding:6px 0}
   .bq-total {margin-top:2px;padding-top:7px}
   .bq-plans {margin:12px 0 8px;gap:6px}
   .bq-plans button {padding:9px}
   .bq-included {padding:14px;margin-top:12px}
   .bq-included ul {gap:8px;margin-top:10px}
   .bazhi-diagnostico .bq-actions {padding-block:10px max(12px,env(safe-area-inset-bottom))}
-  .bazhi-diagnostico .bq-promo {margin-bottom:8px}
   .bazhi-diagnostico .bz-diag-form {gap:9px;margin-top:14px}
   .bz-diag-pair {gap:9px}
   .bz-diag-form label {gap:3px}
@@ -268,16 +298,64 @@ dialog.bazhi-diagnostico.bq-open {width:min(884px,calc(100% - 44px))}
   #bq-product {font-size:13px}
   .bq-plans button {gap:7px}
   .bq-plans .bq-cost {font-size:14px}
-  .bazhi-diagnostico .bq-promo {font-size:12px}
   .bq-included li {padding-left:19px;font-size:13px}
   .bz-diag-entry .bz-diag-action svg {display:none}
 }
 @media(max-width:760px) and (max-height:660px){
-  .bq-row {padding-block:5px}
-  .bq-first .bq-estimate {margin-block:9px}
-  .bq-chart button>span:last-child {padding:4px 0}
   .bq-plans button {padding-block:8px}
   .bazhi-diagnostico .bz-diag-action {min-height:48px}
   .bq-included {padding-block:11px}
   .bq-options h2 {font-size:21px}
+}
+
+@media(max-width:760px) and (max-height:810px), (max-width:379px){
+  .bq-first .bq-offer {padding-block:17px}
+  #bq-features {padding:15px;margin-bottom:7px}
+  #bq-features ul {gap:9px;margin-top:13px}
+  .bq-summary {padding:12px;gap:10px}
+  .bq-currency {padding-block:5px}
+  .bq-inputs {margin-top:8px;gap:6px 12px}
+  .bq-amount {font-size:13px}
+  .bq-balance {padding-top:8px;margin-top:9px}
+}
+@media(max-width:760px) and (max-height:705px), (max-width:350px){
+  #bq-features li {font-size:13px}
+  #bq-features ul {gap:7px}
+  #bq-price {font-size:37px}
+  .bq-first .bq-offer {padding-block:12px}
+  .bq-offer p {font-size:13px}
+  .bq-first .bq-simulate {min-height:43px;margin-bottom:4px}
+  .bq-summary {margin-top:2px}
+  .bq-currency {padding:5px 8px}
+  .bq-expenses .bq-guide {display:none}
+  .bq-expenses .bq-total {margin-bottom:5px}
+  #bq-calc-title {font-size:18px}
+  .bq-inputs {margin-top:3px}
+  .bq-expenses .bq-reset {font-size:12px}
+  .bq-summary {gap:7px}
+  .bq-track {margin:3px 0 6px;height:5px}
+  .bq-amount {font-size:13px}
+  #bq-saving {font-size:24px}
+  .bq-inputs label {font-size:13px;gap:2px}
+  .bq-years button {font-size:12px}
+}
+@media(max-width:365px){
+  .bq-first .bq-advance,.bq-calc .bq-continue {font-size:14px;gap:6px}
+  .bq-calc .bq-continue {padding-inline:6px}
+  .bq-calc .bq-continue svg {display:none}
+  #bq-step {font-size:12px}
+  .bq-calc .bq-summary {padding:9px}
+  .bq-inputs label {font-size:12px}
+  .bq-first .bq-simulate {font-size:14px}
+}
+
+@media(max-width:760px) and (min-height:810px) and (min-width:380px){
+  #bq-features li {font-size:15px}
+  #bq-features ul {gap:clamp(13px,1.95dvh,21px)}
+  #bq-features {padding:23px 20px}
+  .bq-calc .bq-summary {margin-top:16px}
+}
+@media(min-width:761px) and (max-width:900px) {
+  .bq-calc-head h2 {font-size:21px}
+  .bq-expenses .bq-reset {font-size:13px}
 }
