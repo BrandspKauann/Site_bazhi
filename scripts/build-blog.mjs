@@ -1,3 +1,4 @@
+import { buildSEO } from './seo.mjs';
 import { readdir, readFile, writeFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -83,13 +84,6 @@ posts.sort((a, b) => b.datePublished.localeCompare(a.datePublished) || a.headlin
 const template = await readFile(path.join(root, 'blog-modelo/acervo.html'), 'utf8');
 await writeFile(path.join(blogDir, 'index.html'), template.replace('<!-- artigos -->', posts.map(card).join('\n')));
 
-const sitemapFile = path.join(publicDir, 'sitemap.xml');
-const sitemap = await readFile(sitemapFile, 'utf8');
-const base = sitemap.replace(/\s*<url>\s*<loc>https:\/\/www\.bazhi\.com\.br\/blog\/[^<]*<\/loc>\s*<\/url>/g, '');
-const entries = [origin + '/blog/', ...posts.map(post => post.url)]
-  .map(url => '  <url><loc>' + esc(url) + '</loc></url>').join('\n');
-await writeFile(sitemapFile, base.replace('</urlset>', entries + '\n</urlset>'));
-
 const insightTag = (await readFile(new URL('./linkedin-insight.html', import.meta.url), 'utf8')).trimEnd();
 const existingInsightTag = /<!-- LinkedIn Insight Tag -->[\s\S]*?<!-- End LinkedIn Insight Tag -->\s*/g;
 
@@ -118,3 +112,4 @@ async function installTrackingTags(directory) {
 }
 
 await installTrackingTags(publicDir);
+await buildSEO(publicDir, posts);

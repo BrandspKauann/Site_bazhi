@@ -82,3 +82,7 @@
   .service-file header { padding-inline: 1rem; }
   .service-panel :is(dt,dd) { font-size: .83rem; }
 }
+@media (max-width: 800px) {
+  .sol-questions summary { padding-right: 5rem; }
+  .sol-questions summary::after { right: 3.75rem; top: 1rem; }
+}

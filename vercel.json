@@ -2,9 +2,73 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "public",
-  "rewrites": [{ "source": "/formulario", "destination": "/index.html" }],
+  "rewrites": [
+    {
+      "source": "/formulario",
+      "destination": "/index.html"
+    }
+  ],
   "functions": {
-    "api/*.js": { "maxDuration": 60 }
+    "api/*.js": {
+      "maxDuration": 60
+    }
   },
-  "crons": [{ "path": "/api/retry", "schedule": "0 12 * * *" }]
+  "crons": [
+    {
+      "path": "/api/retry",
+      "schedule": "0 12 * * *"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/formulario/",
+      "destination": "/formulario",
+      "permanent": true
+    },
+    {
+      "source": "/:section(solucoes|economia|como-funciona|blog)/index.html",
+      "destination": "/:section/",
+      "permanent": true
+    },
+    {
+      "source": "/:section(solucoes|economia|como-funciona|blog)",
+      "destination": "/:section/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug([a-z0-9-]+)/index.html",
+      "destination": "/blog/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug([a-z0-9-]+)",
+      "destination": "/blog/:slug/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/formulario",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/economia/combinacoes.csv",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    }
+  ]
 }

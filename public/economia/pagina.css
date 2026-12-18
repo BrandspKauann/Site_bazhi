@@ -87,3 +87,20 @@
   .eco-months li { grid-template-columns: 2.25rem minmax(0,1fr) 4.5rem; gap: .55rem; }
   .eco-months strong { font-size: .85rem; }
 }
+.eco-study { background: #f5f4ec; border-top: 1px solid #d4d8cb; color: #152d23; }
+.eco-study table { width: 100%; border-collapse: collapse; text-align: right; font-variant-numeric: tabular-nums; }
+.eco-study caption { padding-bottom: 1rem; text-align: left; font-weight: 700; font-size: 1.1rem; }
+.eco-study :is(th,td) { padding: .8rem .45rem; border-bottom: 1px solid #c4ccbf; }
+.eco-study th:first-child { text-align: left; }
+.eco-study td { white-space: nowrap; }
+.eco-study tbody tr:nth-child(3) { background: #dfeada; color: #11472d; font-weight: 700; }
+.eco-study .eco-method { color: #415248; font-size: .93rem; margin: 1rem 0 .45rem; }
+.eco-study a { color: #165b3d; font-weight: 600; }
+@media (max-width: 400px) {
+  .eco-study table { font-size: .86rem; }
+  .eco-study :is(th,td) { padding-inline: .2rem; }
+}
+.eco-study .topic-lead + p { margin-top: .75rem; }
+@media (max-width: 800px) {
+  .eco-study tr > :last-child { padding-right: 3.75rem; }
+}
