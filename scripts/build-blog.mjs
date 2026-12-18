@@ -104,7 +104,8 @@ async function installTrackingTags(directory) {
           tag.replace(/href="[^"]*"/i, 'href="https://api.whatsapp.com/send?phone=5511961358267&amp;text=Tenho%20interesse%20na%20solu%C3%A7%C3%A3o%20da%20Bazhi"'))
         .replace(existingInsightTag, '')
         .replace(existingOpenaiPixel, '')
-        .replace(/<head\b[^>]*>\s*/i, head => head.trimEnd() + '\n' + openaiPixel + '\n')
+        .replace(/<!-- Apollo Website Tracker -->[\s\S]*?<!-- End Apollo Website Tracker -->\s*/g, '')
+        .replace(/<head\b[^>]*>\s*/i, head => head.trimEnd() + '\n' + openaiPixel + '\n' + "<!-- Apollo Website Tracker -->\n<script>function initApollo(){var n=Math.random().toString(36).substring(7),o=document.createElement(\"script\");\no.src=\"https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache=\"+n,o.async=!0,o.defer=!0,\no.onload=function(){window.trackingFunctions.onLoad({appId:\"6b25af58882de30018fb46c6\"})},\ndocument.head.appendChild(o)}initApollo();</script>\n<!-- End Apollo Website Tracker -->" + '\n')
         .replace(/<\/body>/i, () => insightTag + '\n</body>');
       if (html !== source) await writeFile(file, html);
     }
